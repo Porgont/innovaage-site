@@ -78,7 +78,13 @@ await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, de
 /* ---------- 1. 打开页面：确认不依赖跨源隔离 ---------- */
 console.log('\n=== 页面（单线程内核，不需要跨源隔离）===');
 await send('Page.navigate', { url: BASE + '/tools-video.html' });
-await sleep(3000);
+// 线上经 CDN 拉脚本可能很慢，不能只等固定秒数，等到钩子出现为止
+let hooked = false;
+for (let i = 0; i < 120; i++) {
+  await sleep(500);
+  if ((await evalJs('typeof window.__videoPro')) === 'object') { hooked = true; break; }
+}
+check('页面脚本加载完成（测试钩子可用）', hooked, hooked ? '' : '等了 60 秒仍没有 __videoPro');
 
 const iso = await evalJs('window.crossOriginIsolated');
 console.log(`  crossOriginIsolated=${iso}（不要求为 true，内核是单线程的，不用 SharedArrayBuffer）`);
