@@ -75,32 +75,13 @@ await send('Runtime.enable');
 await send('DOM.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
 
-/* ---------- 1. 打开页面并等跨源隔离生效 ---------- */
-console.log('\n=== 页面与跨源隔离 ===');
+/* ---------- 1. 打开页面：确认不依赖跨源隔离 ---------- */
+console.log('\n=== 页面（单线程内核，不需要跨源隔离）===');
 await send('Page.navigate', { url: BASE + '/tools-video.html' });
 await sleep(3000);
 
-let iso = await evalJs('window.crossOriginIsolated');
-let sab = await evalJs('typeof SharedArrayBuffer');
-console.log(`  首次加载：crossOriginIsolated=${iso}  SharedArrayBuffer=${sab}`);
-
-if (iso !== true) {
-  // sw.js 注入头需要 SW 先接管，刷新一次
-  await send('Page.navigate', { url: BASE + '/tools-video.html' });
-  await sleep(3500);
-  iso = await evalJs('window.crossOriginIsolated');
-  sab = await evalJs('typeof SharedArrayBuffer');
-}
-
-check('页面进入跨源隔离（SharedArrayBuffer 可用）', iso === true && sab === 'object' || sab === 'function',
-  `isolated=${iso} SAB=${sab}`);
-
-if (iso !== true) {
-  console.log('\n隔离没生效，后面的内核测试没有意义，先停在这里。');
-  console.log('提示：确认 sw.js 里对 /tools-video.html 注入了 COOP/COEP，且页面已被 SW 接管。');
-  ws.close(); edge.kill();
-  process.exit(1);
-}
+const iso = await evalJs('window.crossOriginIsolated');
+console.log(`  crossOriginIsolated=${iso}（不要求为 true，内核是单线程的，不用 SharedArrayBuffer）`);
 
 /* ---------- 2. 模式切换 ---------- */
 console.log('\n=== 模式切换 ===');

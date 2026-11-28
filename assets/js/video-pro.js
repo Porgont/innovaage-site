@@ -17,7 +17,6 @@
   var VENDOR = 'assets/vendor/ffmpeg/';
   var IN_NAME = 'in.bin';
   var OUT_BASE = 'out';
-  var RELOAD_KEY = 'ia-coi-reload';
 
   var state = {
     file: null,
@@ -89,46 +88,16 @@
     box.scrollTop = box.scrollHeight;
   }
 
-  /* ---------- 跨源隔离 ---------- */
-  function isolated() {
-    return typeof SharedArrayBuffer !== 'undefined' && window.crossOriginIsolated === true;
-  }
-
-  function tryActivateIsolation() {
-    // 已经隔离就不用管了
-    if (window.crossOriginIsolated) {
-      try { sessionStorage.removeItem(RELOAD_KEY); } catch (e) {}
-      return true;
-    }
-    if (!('serviceWorker' in navigator)) return false;
-
-    // 自动刷最多两次：第一次装 SW，第二次等它真正接管本页之后再刷。
-    // 老版本这里是「激活就刷」，激活瞬间 SW 还没接管，刷了也是白刷，
-    // 而且一次性的标志位会让整个会话再也进不了隔离——线上偶发就是这么来的。
-    var tries = 0;
-    try { tries = parseInt(sessionStorage.getItem(RELOAD_KEY) || '0', 10) || 0; } catch (e) {}
-    if (tries >= 2) return false;
-
-    function reload() {
-      try { sessionStorage.setItem(RELOAD_KEY, String(tries + 1)); } catch (e) {}
-      location.reload();
-    }
-
-    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function () {
-      return navigator.serviceWorker.ready;
-    }).then(function () {
-      if (navigator.serviceWorker.controller) { reload(); return; }
-      var once = function () {
-        navigator.serviceWorker.removeEventListener('controllerchange', once);
-        reload();
-      };
-      navigator.serviceWorker.addEventListener('controllerchange', once);
-      // 兜底：等不到接管事件就自己刷一次，下一轮再判断
-      setTimeout(once, 3000);
-    }).catch(function () {});
-
-    return false;
-  }
+  /* ---------- 跨源隔离（已不需要） ----------
+   *
+   * 早期用多线程内核（core-mt）时必须进跨源隔离才有 SharedArrayBuffer，
+   * 于是靠 sw.js 注入 COOP/COEP 再自动刷新一次。多线程内核在 blob worker
+   * 里跑 pthread 会函数表错配，最后换成单线程内核（@ffmpeg/core 0.12.10），
+   * 而单线程内核完全不碰 SharedArrayBuffer（内核脚本里 SAB / pthread
+   * / crossOriginIsolated 都是 0 处引用），隔离就成了纯粹的风险来源：
+   * 刷新时机一错就进不去，还平白限制了 Safari / Firefox。
+   * 所以整套注入 + 自动刷新都删掉，页面直接加载内核。
+   */
 
   /* ---------- 内核 ----------
    *
@@ -693,12 +662,6 @@
       return Promise.resolve();
     }
 
-    if (!isolated()) {
-      setStatus('页面还没进入跨源隔离状态（ffmpeg 内核需要）。正在尝试自动刷新一次，刷新后请再点开始。');
-      tryActivateIsolation();
-      return Promise.resolve();
-    }
-
     state.running = true;
     state.cancelled = false;
     state.result = null;
@@ -980,8 +943,6 @@
         if (el) el.addEventListener('change', syncUi);
       });
 
-    if (!isolated()) tryActivateIsolation();
-
     syncUi();
   }
 
@@ -992,7 +953,6 @@
     run: run,
     cancel: cancel,
     opts: readOpts,
-    isolated: isolated,
     setMode: setMode,
     ensureCore: ensureCore
   };
