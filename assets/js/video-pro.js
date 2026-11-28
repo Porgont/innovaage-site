@@ -756,7 +756,21 @@
     var wrap = $('#p-result-wrap');
     if (wrap) wrap.hidden = false;
     var v = $('#p-preview');
-    if (v) { v.src = url; v.load(); }
+    var tip = $('#p-preview-tip');
+    if (tip) { tip.hidden = true; tip.textContent = ''; }
+    if (v) {
+      v.src = url;
+      v.load();
+      // 有的浏览器在跑完 wasm 后会卡住媒体管线，预览一直不出画面。
+      // 这时候别让用户以为转码失败：照实说明，并提示直接下载。
+      var ok = false;
+      v.onloadedmetadata = function () { ok = true; if (tip) tip.hidden = true; };
+      setTimeout(function () {
+        if (ok || !tip) return;
+        tip.hidden = false;
+        tip.textContent = '预览没能加载出来（部分浏览器在转码后会卡住视频解码）。文件已经正常生成，点「下载结果」用本地播放器打开即可。';
+      }, 10000);
+    }
 
     var stats = $('#p-result-stats');
     if (stats) {
