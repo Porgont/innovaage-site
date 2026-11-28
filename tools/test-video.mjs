@@ -265,7 +265,7 @@ if (r.error) {
   check('结果时长在 90 秒以内', r.outDur > 0 && r.outDur <= 90.5, r.outDur + ' 秒');
   check('结果是 MP4 容器', r.outMp4 === true);
   check('结果编码是 H.264', /^avc[13]/i.test(r.outCodec || ''), '实际 ' + r.outCodec);
-  check('结果文件名带上了尺寸与编码', /-\d+x\d+-H264\.mp4$/.test(r.name || ''), r.name);
+  check('结果文件名带上了尺寸与编码', /-\d+x\d+-H264(-\d+fps)?\.mp4$/.test(r.name || ''), r.name);
   check('结果表格列出复检项', r.stats.includes('1280') && r.stats.includes('720'));
   check('完成后有成功提示', r.status.includes('转换完成'), r.status.slice(0, 120));
 }
@@ -291,7 +291,9 @@ const cropPlan = await evalJs(`(async () => {
       fit: window.__videoTool.state.spec.fit,
       plan: document.querySelector('#v-plan').innerText,
       w: t.w,
-      h: t.h
+      h: t.h,
+      srcW: window.__videoTool.state.info ? window.__videoTool.state.info.width : 0,
+      srcH: window.__videoTool.state.info ? window.__videoTool.state.info.height : 0
     });
   } catch (e) { return JSON.stringify({ error: e.message }); }
 })()`);
@@ -301,7 +303,8 @@ if (cp.error) {
 } else {
   check('切换到裁切后，计划里写的是「裁切填满」',
     cp.fit === 'crop' && cp.plan.includes('裁切'), cp.plan.slice(0, 140));
-  check('裁切模式目标仍是 1280×720', cp.w === 1280 && cp.h === 720, cp.w + '×' + cp.h);
+  check('裁切模式目标跟随源尺寸（原尺寸预设不放大）',
+    cp.w === cp.srcW && cp.h === cp.srcH, cp.w + '×' + cp.h + '（源 ' + cp.srcW + '×' + cp.srcH + '）');
 }
 
 /* 连续转换的回归测试放在 tools/test-video-repeat.mjs 里单独跑：

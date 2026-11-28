@@ -684,6 +684,8 @@
       v.src = url;
       v.playsInline = true;
       v.preload = 'auto';
+      // 未静音的自动播放可能被浏览器降级；静音不影响 captureStream / AudioContext 采集解码后的音频
+      v.muted = true;
 
       var shared = getCanvas(OUT_W, OUT_H);
       var canvas = shared.canvas;
@@ -703,6 +705,8 @@
       var canvasStream = null;
       var audioTracks = [];
       var allStreams = [];
+      var audioCtx = null;
+      var audioDest = null;
 
       function cleanup() {
         if (raf) cancelAnimationFrame(raf);
@@ -717,6 +721,11 @@
         audioTracks = [];
         canvasStream = null;
 
+        // 关闭桥接用的 AudioContext，别让它占着音频管线
+        try { if (audioCtx) audioCtx.close(); } catch (e) {}
+        audioCtx = null;
+        audioDest = null;
+
         // 视频元素也清理干净，别让它继续占着解码器
         try {
           v.removeAttribute('src');
@@ -728,16 +737,38 @@
         url && URL.revokeObjectURL(url);
       }
 
-      v.onloadeddata = function () {
-        audioTracks = [];
+      /** 取音频轨：先 video.captureStream，拿不到再走 AudioContext 桥接兜底 */
+      function resolveAudioTracks() {
+        var tracks = [];
+        // 路径一：captureStream 直接回传
         try {
           var src = v.captureStream ? v.captureStream() : (v.mozCaptureStream ? v.mozCaptureStream() : null);
           if (src) {
             trackStream(src);
             allStreams.push(src);
-            audioTracks = src.getAudioTracks();
+            tracks = src.getAudioTracks();
           }
-        } catch (e) { audioTracks = []; }
+        } catch (e) { tracks = []; }
+        if (tracks && tracks.length) return tracks;
+
+        // 路径二：AudioContext 把解码后的音频重新汇成一条流
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) {
+            audioCtx = new AC();
+            var node = audioCtx.createMediaElementSource(v);
+            audioDest = audioCtx.createMediaStreamDestination();
+            node.connect(audioDest);
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            tracks = audioDest.stream.getAudioTracks();
+          }
+        } catch (e) { tracks = []; }
+        return tracks;
+      }
+
+      v.onloadeddata = function () {
+        // 优先走 video.captureStream；取不到音轨时用 AudioContext 桥接兜底
+        audioTracks = resolveAudioTracks();
 
         canvasStream = canvas.captureStream(resolveFps());
         trackStream(canvasStream);
@@ -884,6 +915,7 @@
       var got = null;
       f.onReady = function (md) {
         got = (md.tracks || []).filter(function (t) { return t.type === 'video'; })[0];
+        verify.hasAudioTrack = (md.tracks || []).some(function (t) { return t.type === 'audio'; });
       };
       f.appendBuffer(buf);
       f.flush();
@@ -969,7 +1001,11 @@
     if (r.targetFps) rows += diagRow('帧率', r.targetFps + ' fps');
     if (r.bitrate) rows += diagRow('目标码率', (r.bitrate / 1000000).toFixed(1) + ' Mbps' +
       (bitrateMode() === 'source' ? '（源码率）' : ''));
-    rows += diagRow('音频', r.hadAudio ? '已保留' : '无（原视频没有可用的音轨）');
+    var audioWord;
+    if (r.verify.hasAudioTrack === true) audioWord = '已保留（产物含音频轨）';
+    else if (r.hadAudio) audioWord = '已保留（未能从产物复检到音频轨）';
+    else audioWord = '无（原视频没有可用的音轨）';
+    rows += diagRow('音频', audioWord);
 
     var host = $('#v-result-stats');
     if (host) host.innerHTML = rows;

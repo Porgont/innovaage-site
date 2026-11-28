@@ -35,10 +35,30 @@
 })();
 </script>
 <link rel="preload" href="assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261333">
-<link rel="stylesheet" href="assets/css/theme.css?v=20261333">
-<link rel="stylesheet" href="assets/css/style.css?v=20261333">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261338">
+<link rel="stylesheet" href="assets/css/theme.css?v=20261338">
+<link rel="stylesheet" href="assets/css/style.css?v=20261338">
   <link rel="alternate" type="application/rss+xml" title="创想时代开发组 · 公告" href="feed.xml">
+<style>
+  /* 模式切换与本页专属小样式：只作用于这个页面 */
+  .mode-switch { display: flex; gap: 8px; margin: 0 0 10px; flex-wrap: wrap; }
+  .mode-tab {
+    font: inherit; font-weight: 600; font-size: 14px; line-height: 1;
+    padding: 11px 18px; border: 1px solid var(--line-2); border-radius: 10px;
+    background: var(--panel); color: var(--text-dim); cursor: pointer;
+    transition: background .18s, border-color .18s, color .18s;
+  }
+  .mode-tab:hover { border-color: var(--gold); color: var(--text); }
+  .mode-tab.is-active { background: var(--accent-solid); border-color: var(--accent-solid); color: #fff; }
+  .mode-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .mode-note { margin: 0 0 20px; font-size: 13px; line-height: 1.7; color: var(--text-mute); }
+  #p-log {
+    max-height: 200px; overflow: auto; font-size: 12px; line-height: 1.6;
+    white-space: pre-wrap; word-break: break-all; margin: 10px 0 0;
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px;
+  }
+</style>
 </head>
 
 <body data-page="tools">
@@ -116,6 +136,7 @@
       <div class="page-note">
         <p>把视频转成需要的格式、尺寸或体积</p>
         <p>读时长、分辨率、画面比例、编码和体积，默认按原尺寸导出，需要时再改比例、分辨率、编码、帧率、码率（自动 / 保持原码率 / 手动）和体积上限；「投稿规范」只是其中一个预设，文件在本地处理，不上传</p>
+        <p>转换是实时录制：画面逐帧画到画布再编码，长视频或 4K 高分辨率可能掉帧，建议先降到 1080P / 720P 导出；码率仅为建议值，实际由浏览器编码器决定</p>
       </div>
 
       <div class="page-index" id="page-index" hidden></div>
@@ -124,7 +145,13 @@
 
   <section class="section section--tight">
     <div class="wrap">
-      <div class="tool">
+      <div class="mode-switch" role="tablist" aria-label="转换模式">
+        <button class="mode-tab is-active" type="button" id="v-mode-quick" role="tab" aria-selected="true" aria-controls="v-quick">快速模式</button>
+        <button class="mode-tab" type="button" id="v-mode-pro" role="tab" aria-selected="false" aria-controls="v-pro">专业模式（ffmpeg）</button>
+      </div>
+      <p class="mode-note" id="v-mode-note">快速模式：浏览器实时录制，打开即用，长视频和 4K 可能掉帧。</p>
+
+      <div class="tool" id="v-quick">
 
         <!-- ---------- 左：选文件与设置 ---------- -->
         <div class="tool-col">
@@ -299,6 +326,166 @@
 
       </div>
 
+      <!-- ============ 专业模式：ffmpeg 内核 ============ -->
+      <div class="tool" id="v-pro" hidden>
+
+        <!-- 左：选文件与参数 -->
+        <div class="tool-col">
+          <div class="panel">
+            <h3 style="margin-top:0">1. 选择视频</h3>
+
+            <label class="dropzone" id="p-drop" for="p-file-input" tabindex="0">
+              <span class="dropzone-icon" aria-hidden="true">🎬</span>
+              <b>点这里选视频，或把视频拖进来</b>
+              <span>文件会被读进内存处理，建议 800MB 以内</span>
+              <input type="file" id="p-file-input" accept="video/*" hidden>
+            </label>
+
+            <div class="file-list" id="p-file-list" hidden></div>
+            <p class="note" id="p-size-warn" hidden></p>
+          </div>
+
+          <div class="panel" style="margin-top:18px">
+            <h3 style="margin-top:0">2. 导出参数</h3>
+
+            <div class="size-row">
+              <div class="field">
+                <label for="p-container">容器</label>
+                <select id="p-container">
+                  <option value="mp4">MP4（最通用）</option>
+                  <option value="mkv">MKV（什么都能装）</option>
+                  <option value="webm">WebM（网页友好）</option>
+                </select>
+              </div>
+              <span style="text-align:center;color:var(--text-mute);font-size:13px">/</span>
+              <div class="field">
+                <label for="p-vmode">视频处理</label>
+                <select id="p-vmode">
+                  <option value="encode">重新编码</option>
+                  <option value="copy">不重编码（原样复制）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="size-row" style="margin-top:16px">
+              <div class="field">
+                <label for="p-codec">编码</label>
+                <select id="p-codec">
+                  <option value="h264">H.264 (AVC)</option>
+                  <option value="h265" data-unavailable="1">H.265 (HEVC) · 当前内核不可用</option>
+                  <option value="vp9" data-unavailable="1">VP9 · 当前内核不可用</option>
+                </select>
+              </div>
+              <span style="text-align:center;color:var(--text-mute);font-size:13px">/</span>
+              <div class="field">
+                <label for="p-qmode">质量控制</label>
+                <select id="p-qmode">
+                  <option value="crf">CRF（质量优先）</option>
+                  <option value="bitrate">指定码率</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="size-row" style="margin-top:16px">
+              <div class="field" id="p-crf-field">
+                <label for="p-crf">CRF <span class="hint">越小越清晰，18～28 常用</span></label>
+                <input type="number" id="p-crf" value="22" min="0" max="51" step="1">
+              </div>
+              <div class="field" id="p-bitrate-field" hidden>
+                <label for="p-bitrate">码率（Mbps）</label>
+                <input type="number" id="p-bitrate" value="8" min="0.3" max="200" step="0.5">
+              </div>
+            </div>
+
+            <div class="size-row" style="margin-top:16px">
+              <div class="field">
+                <label for="p-scale">分辨率</label>
+                <select id="p-scale">
+                  <option value="source">原尺寸</option>
+                  <option value="2160">2160p（4K）</option>
+                  <option value="1440">1440p</option>
+                  <option value="1080">1080p</option>
+                  <option value="720">720p</option>
+                </select>
+              </div>
+              <span style="text-align:center;color:var(--text-mute);font-size:13px">/</span>
+              <div class="field">
+                <label for="p-fps">帧率 <span class="hint">0 = 跟随源</span></label>
+                <input type="number" id="p-fps" value="0" min="0" max="120" step="1">
+              </div>
+            </div>
+
+            <div class="size-row" style="margin-top:16px">
+              <div class="field">
+                <label for="p-hdr">动态范围</label>
+                <select id="p-hdr">
+                  <option value="auto">跟随源（自动）</option>
+                  <option value="keep">保留 HDR（需选「不重编码」）</option>
+                  <option value="sdr">转成 SDR（色调映射）</option>
+                </select>
+              </div>
+              <span style="text-align:center;color:var(--text-mute);font-size:13px">/</span>
+              <div class="field">
+                <label for="p-audio">音频</label>
+                <select id="p-audio">
+                  <option value="aac">AAC 192k</option>
+                  <option value="copy">原样复制</option>
+                  <option value="opus">Opus 128k</option>
+                  <option value="none">移除音轨</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="note" id="p-hdr-tip" hidden></p>
+
+            <div class="btn-row" style="margin-top:20px">
+              <button class="btn" type="button" id="p-run" disabled>开始转码</button>
+              <button class="btn btn--ghost" type="button" id="p-cancel" hidden>中止</button>
+              <button class="btn btn--ghost" type="button" id="p-clear" disabled>清空</button>
+            </div>
+
+            <div class="progress" id="p-progress" hidden>
+              <div class="progress-bar"><i id="p-progress-fill" style="width:0%"></i></div>
+              <span id="p-progress-text">准备中…</span>
+            </div>
+
+            <div class="form-status" id="p-status" hidden role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- 右：源信息与结果 -->
+        <div class="tool-col">
+          <div class="panel">
+            <h3 style="margin-top:0">3. 源信息</h3>
+            <dl class="stat-list" id="p-diag">
+              <div><dt>状态</dt><dd>等待选择文件…</dd></div>
+            </dl>
+          </div>
+
+          <div class="panel" style="margin-top:18px;display:flex;flex-direction:column;min-height:280px">
+            <h3 style="margin-top:0">4. 结果</h3>
+
+            <div class="preview-wrap" id="p-result-wrap" hidden>
+              <div class="preview-box">
+                <video id="p-preview" controls playsinline style="max-width:100%;max-height:340px"></video>
+              </div>
+              <dl class="stat-list" id="p-result-stats"></dl>
+              <div class="btn-row">
+                <a class="btn" id="p-save" download>下载结果</a>
+              </div>
+            </div>
+          </div>
+
+          <details class="panel" style="margin-top:18px">
+            <summary style="cursor:pointer;font-weight:600">内核日志</summary>
+            <pre id="p-log"></pre>
+          </details>
+
+        </div>
+
+      </div>
+      <!-- ============ 专业模式结束 ============ -->
+
       <div class="btn-row" style="margin-top:36px">
         <a class="btn btn--ghost btn--sm" href="tools.html">← 回工具箱</a>
         <a class="btn btn--ghost btn--sm" href="tools-image.html">← 图片处理</a>
@@ -353,8 +540,9 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=20261333"></script>
+<script src="assets/js/site.js?v=20261338"></script>
 <script src="assets/vendor/mp4box.all.min.js"></script>
-<script src="assets/js/video-tool.js?v=20261328"></script>
+<script src="assets/js/video-tool.js?v=20261339"></script>
+<script src="assets/js/video-pro.js?v=20261343"></script>
 </body>
 </html>
