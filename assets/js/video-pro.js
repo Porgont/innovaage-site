@@ -101,19 +101,32 @@
       return true;
     }
     if (!('serviceWorker' in navigator)) return false;
-    if (sessionStorage.getItem(RELOAD_KEY) === '1') return false;
 
-    try { sessionStorage.setItem(RELOAD_KEY, '1'); } catch (e) { return false; }
+    // 自动刷最多两次：第一次装 SW，第二次等它真正接管本页之后再刷。
+    // 老版本这里是「激活就刷」，激活瞬间 SW 还没接管，刷了也是白刷，
+    // 而且一次性的标志位会让整个会话再也进不了隔离——线上偶发就是这么来的。
+    var tries = 0;
+    try { tries = parseInt(sessionStorage.getItem(RELOAD_KEY) || '0', 10) || 0; } catch (e) {}
+    if (tries >= 2) return false;
 
-    navigator.serviceWorker.register('sw.js').then(function (reg) {
-      var w = reg.installing || reg.waiting || reg.active;
-      if (!w) return;
-      function go() { location.reload(); }
-      if (w.state === 'activated') go();
-      else w.addEventListener('statechange', function () {
-        if (w.state === 'activated') go();
-      });
+    function reload() {
+      try { sessionStorage.setItem(RELOAD_KEY, String(tries + 1)); } catch (e) {}
+      location.reload();
+    }
+
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function () {
+      return navigator.serviceWorker.ready;
+    }).then(function () {
+      if (navigator.serviceWorker.controller) { reload(); return; }
+      var once = function () {
+        navigator.serviceWorker.removeEventListener('controllerchange', once);
+        reload();
+      };
+      navigator.serviceWorker.addEventListener('controllerchange', once);
+      // 兜底：等不到接管事件就自己刷一次，下一轮再判断
+      setTimeout(once, 3000);
     }).catch(function () {});
+
     return false;
   }
 
@@ -136,15 +149,27 @@
 
   function toBlobUrl(path, mime) {
     if (blobUrls[path]) return blobUrls[path];
-    var p = fetch(path, { cache: 'no-store' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('内核文件获取失败（HTTP ' + res.status + '）：' + path);
-        return res.arrayBuffer();
-      })
+    // 32MB 的 wasm 在弱网下容易半路断掉，失败一次自动重试一轮
+    function attempt(n) {
+      return fetch(path, { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('内核文件获取失败（HTTP ' + res.status + '）：' + path);
+          return res.arrayBuffer();
+        })
+        .catch(function (err) {
+          if (n > 0) {
+            return new Promise(function (r) { setTimeout(r, 800); }).then(function () { return attempt(n - 1); });
+          }
+          throw new Error('内核文件获取失败（' + (err && err.message ? err.message : err) + '）：' + path);
+        });
+    }
+    var p = attempt(1)
       .then(function (buf) {
         return URL.createObjectURL(new Blob([buf], { type: mime || 'application/octet-stream' }));
       });
     blobUrls[path] = p;
+    // 重试也失败就把缓存清掉，下次还能再试
+    p.catch(function () { delete blobUrls[path]; });
     return p;
   }
 
