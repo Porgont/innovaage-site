@@ -147,14 +147,32 @@
    */
   var blobUrls = {};
 
-  function toBlobUrl(path, mime) {
+  function toBlobUrl(path, mime, onBytes) {
     if (blobUrls[path]) return blobUrls[path];
     // 32MB 的 wasm 在弱网下容易半路断掉，失败一次自动重试一轮
     function attempt(n) {
-      return fetch(path, { cache: 'no-store' })
+      return fetch(path)
         .then(function (res) {
           if (!res.ok) throw new Error('内核文件获取失败（HTTP ' + res.status + '）：' + path);
-          return res.arrayBuffer();
+          // 流式读，边下边报字节数；老浏览器没有 body 就直接整块拿
+          if (!res.body || !res.body.getReader) return res.arrayBuffer();
+          var reader = res.body.getReader();
+          var chunks = [];
+          function pump() {
+            return reader.read().then(function (step) {
+              if (step.done) {
+                var total = chunks.reduce(function (a, c) { return a + c.length; }, 0);
+                var out = new Uint8Array(total);
+                var off = 0;
+                chunks.forEach(function (c) { out.set(c, off); off += c.length; });
+                return out;
+              }
+              chunks.push(step.value);
+              if (onBytes) onBytes(step.value.length);
+              return pump();
+            });
+          }
+          return pump();
         })
         .catch(function (err) {
           if (n > 0) {
@@ -226,15 +244,16 @@
     else cb.resolve(m.data);
   };
 
-  FfmpegLite.prototype.load = function () {
+  FfmpegLite.prototype.load = function (onBytes, onStaged) {
     var self = this;
     var paths = [
-      toBlobUrl(VENDOR + '814.ffmpeg.js', 'text/javascript'),
-      toBlobUrl(VENDOR + 'ffmpeg-core.js', 'text/javascript'),
-      toBlobUrl(VENDOR + 'ffmpeg-core.wasm', 'application/wasm')
+      toBlobUrl(VENDOR + '814.ffmpeg.js', 'text/javascript', onBytes),
+      toBlobUrl(VENDOR + 'ffmpeg-core.js', 'text/javascript', onBytes),
+      toBlobUrl(VENDOR + 'ffmpeg-core.wasm', 'application/wasm', onBytes)
     ];
 
     return Promise.all(paths).then(function (u) {
+      if (onStaged) onStaged();
       self.worker = new Worker(u[0]);
       self.worker.onmessage = function (e) { self.handle(e.data); };
       self.worker.onerror = function (ev) {
@@ -292,9 +311,26 @@
     });
     inst.on('progress', onProgress);
 
-    setProgress(0, '正在载入内核（约 33MB，首次较慢）…');
+    // 三个内核文件合计约 32.3MB（decimal），用来算下载百分比
+    var KERNEL_BYTES = 32347655;
+    var gotBytes = 0;
+    var lastPaint = 0;
+    function onBytes(n) {
+      gotBytes += n;
+      var now = Date.now();
+      if (now - lastPaint < 200 && gotBytes < KERNEL_BYTES) return;
+      lastPaint = now;
+      var mb = gotBytes / 1048576;
+      var all = KERNEL_BYTES / 1048576;
+      setProgress(Math.min(98, (gotBytes / KERNEL_BYTES) * 100),
+        '正在载入内核（' + mb.toFixed(1) + ' / ' + all.toFixed(1) + ' MB），首次会下完整个内核…');
+    }
 
-    return inst.load().then(function () {
+    setProgress(0, '正在载入内核（约 30.8MB，首次较慢；之后会走缓存）…');
+
+    return inst.load(onBytes, function () {
+      setProgress(99, '内核已下载，正在初始化…');
+    }).then(function () {
       state.ffmpeg = inst;
       state.coreReady = true;
       state.coreLoading = false;
