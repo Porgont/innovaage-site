@@ -67,8 +67,9 @@
   --shadow-lift: 0 2px 4px rgba(20, 22, 26, .08), 0 22px 46px rgba(20, 22, 26, .13);
   --shadow-sm: 0 1px 2px rgba(20, 22, 26, .07);
   --grid-line: rgba(20, 22, 26, .045);
-  --bg-dot:    rgba(20, 22, 26, .16);
-  --bg-hatch:  rgba(20, 22, 26, .06);
+  --bg-dot:    rgba(43, 59, 78, .22);
+  --bg-dot-size: 22px;
+  --bg-hatch:  rgba(43, 59, 78, .009);
   --bg-vignette: rgba(20, 22, 26, .06);
 
   /* 字体 */
@@ -161,6 +162,7 @@
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, .55);
     --grid-line: rgba(255, 255, 255, .05);
   --bg-dot:    rgba(255, 255, 255, .12);
+  --bg-dot-size: 30px;
   --bg-hatch:  rgba(255, 255, 255, .065);
   --bg-vignette: rgba(0, 0, 0, .55);
 
@@ -231,8 +233,9 @@ html[data-theme="light"] {
   --shadow-lift: 0 2px 4px rgba(20, 22, 26, .08), 0 22px 46px rgba(20, 22, 26, .13);
   --shadow-sm: 0 1px 2px rgba(20, 22, 26, .07);
   --grid-line: rgba(20, 22, 26, .045);
-  --bg-dot:    rgba(20, 22, 26, .16);
-  --bg-hatch:  rgba(20, 22, 26, .06);
+  --bg-dot:    rgba(43, 59, 78, .22);
+  --bg-dot-size: 22px;
+  --bg-hatch:  rgba(43, 59, 78, .009);
   --bg-vignette: rgba(20, 22, 26, .06);
   --btn-bg:      #1a1c20;
   --btn-fg:      #ffffff;
@@ -292,6 +295,7 @@ html[data-theme="dark"] {
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, .55);
   --grid-line: rgba(255, 255, 255, .05);
   --bg-dot:    rgba(255, 255, 255, .12);
+  --bg-dot-size: 30px;
   --bg-hatch:  rgba(255, 255, 255, .065);
   --bg-vignette: rgba(0, 0, 0, .55);
   --btn-bg:      #f0f2f5;

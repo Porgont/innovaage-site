@@ -143,6 +143,17 @@
       category: 'map',
       plat: 'BE/JE',
       desc: '由创想时代开发组苏打与柑柠发起的一个建设 MC 城市地图的<span class="mark">大型项目</span>，正式开始建设于 2022 年 8 月'
+    },
+    {
+      id: 'innovaage-wand',
+      href: 'work-rich.html?id=innovaage-wand',
+      img: 'assets/img/innovaage-wand-cover.jpg',
+      title: '创想法杖',
+      en: 'INNOVAAGE WAND',
+      meta: '作者：柑柠',
+      category: 'addon',
+      plat: '仅BE',
+      desc: '<span class="mark">38 把法杖</span>与 7 种材料的基岩版法术 Addon，含火焰、风、凋零、雷霆、位移等系列与配方查询面板'
     }
     ];
 
@@ -708,6 +719,205 @@
       ],
       // 图都插在正文对应位置了，不再单独列截图
       shots: []
+    },
+
+    'innovaage-wand': {
+      name: '创想法杖',
+      displayEn: 'INNOVAAGE WAND',
+      author: '柑柠',
+      type: 'Addon / 法杖 Mod',
+      tagline: '38 把可合成法杖与 7 种材料，覆盖火焰、风、凋零、雷霆、位移等法术，内置配方查询面板',
+      cover: 'assets/img/innovaage-wand-cover.jpg',
+      coverAlt: '创想法杖封面：深灰底上排列 38 把法杖与 7 种合成材料的像素图标',
+      facts: [
+        { k: '作品名', v: '创想法杖' },
+        { k: '作者', v: '柑柠' },
+        { k: '类型', v: 'Addon / 法杖 Mod' },
+        { k: '平台', v: 'Minecraft 基岩版' },
+        { k: '状态', v: '测试中，尚未正式发布' }
+      ],
+      recipeMats: {
+        flame_crystal: { name: '烈焰晶石', short: '晶石', icon: 'assets/img/wands/flame_crystal.png' },
+        endless_core: { name: '无尽核心', short: '核心', icon: 'assets/img/wands/endless_core.png' },
+        wither_crystal: { name: '凋零结晶', short: '结晶', icon: 'assets/img/wands/wither_crystal.png' },
+        wind_gem: { name: '旋风宝石', short: '风宝石', icon: 'assets/img/wands/wind_gem.png' },
+        thunder_gem: { name: '雷电宝石', short: '雷宝石', icon: 'assets/img/wands/thunder_gem.png' },
+        ultra_enderball: { name: '终极末影珍珠', short: '末影珠', icon: 'assets/img/wands/ultra_enderball.png' },
+        destroy_essence: { name: '毁灭精华', short: '精华', icon: 'assets/img/wands/destroy_essence.png' },
+        fire_charge: { name: '火焰弹', short: '火焰弹' },
+        ghast_tear: { name: '恶魂之泪', short: '恶魂泪' },
+        gold_block: { name: '金块', short: '金块' },
+        netherite_block: { name: '下界合金块', short: '合金块' },
+        nether_star: { name: '下界之星', short: '下界星' },
+        end_crystal: { name: '末影水晶', short: '末影晶' },
+        breeze_rod: { name: '旋风棒', short: '旋风棒' },
+        amethyst_block: { name: '紫水晶块', short: '紫晶块' },
+        diamond_block: { name: '钻石块', short: '钻石块' },
+        ender_pearl: { name: '末影珍珠', short: '末影珠' },
+        dragon_breath: { name: '龙息', short: '龙息' },
+        dragon_head: { name: '龙首', short: '龙首', icon: 'assets/img/wands/dragon_head_icon.png' },
+        creeper_head: { name: '苦力怕头颅', short: '苦力怕头', icon: 'assets/img/wands/creeper_head_icon.png' },
+        stick: { name: '木棍', short: '木棍' },
+        snowball: { name: '雪球', short: '雪球' },
+        fire_single_wand: { name: '烈焰之杖·单发', icon: 'assets/img/wands/fire_single_wand.png' },
+        fireball_wand: { name: '烈焰之杖', icon: 'assets/img/wands/fireball_wand.png' },
+        fireball_m1_wand: { name: '烈焰之杖·Mark I', icon: 'assets/img/wands/fireball_m1_wand.png' },
+        fireball_m2_wand: { name: '烈焰之杖·Mark II', icon: 'assets/img/wands/fireball_m2_wand.png' },
+        fireball_ultra_wand: { name: '烈焰之杖·Ultra', icon: 'assets/img/wands/fireball_ultra_wand.png' },
+        fireball_ex_single_wand: { name: '烈焰之杖·EX·单发', icon: 'assets/img/wands/fireball_ex_single_wand.png' },
+        fireball_ex_wand: { name: '烈焰之杖·EX', icon: 'assets/img/wands/fireball_ex_wand.png' },
+        fireball_ex_m1_wand: { name: '烈焰之杖·EX·Mark I', icon: 'assets/img/wands/fireball_ex_m1_wand.png' },
+        fireball_ex_m2_wand: { name: '烈焰之杖·EX·Mark II', icon: 'assets/img/wands/fireball_ex_m2_wand.png' },
+        fireball_ex_ultra_wand: { name: '烈焰之杖·EX·Ultra', icon: 'assets/img/wands/fireball_ex_ultra_wand.png' },
+        wind_single_wand: { name: '风之杖·单发', icon: 'assets/img/wands/wind_single_wand.png' },
+        wind_wand: { name: '风之杖', icon: 'assets/img/wands/wind_wand.png' },
+        wind_m1_wand: { name: '风之杖·Mark I', icon: 'assets/img/wands/wind_m1_wand.png' },
+        wind_m2_wand: { name: '风之杖·Mark II', icon: 'assets/img/wands/wind_m2_wand.png' },
+        wind_ultra_wand: { name: '风之杖·Ultra', icon: 'assets/img/wands/wind_ultra_wand.png' },
+        lightning_wand: { name: '雷击之杖', icon: 'assets/img/wands/lightning_wand.png' },
+        storm_wand: { name: '雷霆风暴之杖', icon: 'assets/img/wands/storm_wand.png' },
+        blast_wand: { name: '毁灭之杖·伤害型', icon: 'assets/img/wands/blast_wand.png' },
+        annihilate_wand: { name: '毁灭之杖·破坏型', icon: 'assets/img/wands/annihilate_wand.png' },
+        blast_snow_wand: { name: '毁灭之杖·伤害型·投掷型', icon: 'assets/img/wands/blast_snow_wand.png' },
+        annihilate_snow_wand: { name: '毁灭之杖·破坏型·投掷型', icon: 'assets/img/wands/annihilate_snow_wand.png' },
+        blink_wand: { name: '末影之杖', icon: 'assets/img/wands/blink_wand.png' },
+        blink_ex_wand: { name: '末影之杖·EX', icon: 'assets/img/wands/blink_ex_wand.png' },
+        fire_wand: { name: '点燃之杖', icon: 'assets/img/wands/fire_wand.png' },
+        frost_wand: { name: '冻结之杖', icon: 'assets/img/wands/frost_wand.png' },
+        poison_wand: { name: '剧毒之杖', icon: 'assets/img/wands/poison_wand.png' },
+        barrage_wand: { name: '雪球之杖', icon: 'assets/img/wands/barrage_wand.png' },
+        wither_single_wand: { name: '凋零之杖·伤害型·单发', icon: 'assets/img/wands/wither_single_wand.png' },
+        wither_wand: { name: '凋零之杖·伤害型', icon: 'assets/img/wands/wither_wand.png' },
+        wither_m1_wand: { name: '凋零之杖·伤害型·Mark I', icon: 'assets/img/wands/wither_m1_wand.png' },
+        wither_m2_wand: { name: '凋零之杖·伤害型·Mark II', icon: 'assets/img/wands/wither_m2_wand.png' },
+        wither_ultra_wand: { name: '凋零之杖·伤害型·Ultra', icon: 'assets/img/wands/wither_ultra_wand.png' },
+        wither_ex_single_wand: { name: '凋零之杖·破坏型·单发', icon: 'assets/img/wands/wither_ex_single_wand.png' },
+        wither_ex_wand: { name: '凋零之杖·破坏型', icon: 'assets/img/wands/wither_ex_wand.png' },
+        wither_ex_m1_wand: { name: '凋零之杖·破坏型·Mark I', icon: 'assets/img/wands/wither_ex_m1_wand.png' },
+        wither_ex_m2_wand: { name: '凋零之杖·破坏型·Mark II', icon: 'assets/img/wands/wither_ex_m2_wand.png' },
+        wither_ex_ultra_wand: { name: '凋零之杖·破坏型·Ultra', icon: 'assets/img/wands/wither_ex_ultra_wand.png' }
+      },
+      intro: [
+        '创想法杖是一款 Minecraft 基岩版法杖 Addon，收录 <span class="mark">38 把法杖</span>与 7 种合成材料，按火焰、风、凋零、雷霆、位移等法术方向分成多个系列，法杖可在生存模式下逐级合成升级',
+        { heading: '特色亮点' },
+        {
+          list: [
+            '五条五级升级链：烈焰、烈焰EX、风、凋零伤害型、凋零破坏型，从单发逐级合成至 Ultra',
+            '高等级法杖一次平行齐发最多 36 枚弹体，烈焰EX链为恶魂大火球，威力厚重并破坏方块',
+            '多发弹体在视线前方按方格平行齐发，不再扇形散开',
+            '判定与目标选择在服务端完成，PC 与手机端通用',
+            '生存与冒险模式按法杖等级设置冷却，创造模式不限制；单发与三发 0.5 秒，Mark I 0.3 秒，Mark II 与 Ultra 0.1 秒',
+            '内置配方查询面板，创造栏内同类法杖折叠分组，按系列查找'
+          ]
+        },
+        { heading: '合成材料' },
+        {
+          recipes: [
+            { name: '烈焰晶石', icon: 'assets/img/wands/flame_crystal.png', use: '合成烈焰之杖·单发所需（每柄需 7 颗）', source: '由烈焰弹与恶魂之泪凝炼而成', lore: '烈焰弹的余火与恶魂的泪在一处熄灭，冷却后便凝成了这枚炽红的晶石。', pattern: ['FFF', '   ', 'TTT'], keys: { F: 'fire_charge', T: 'ghast_tear' } },
+            { name: '无尽核心', icon: 'assets/img/wands/endless_core.png', use: '能够驱动法杖无尽地产生能量或物质，是合成众多法杖的必须物品', source: '下界之星居中，合金与金块环抱', lore: '它诞生于下界最深处的一处裂隙，此后便不眠不休地吐纳着力量。', pattern: ['GGG', 'NSN', 'GGG'], keys: { G: 'gold_block', N: 'netherite_block', S: 'nether_star' } },
+            { name: '凋零结晶', icon: 'assets/img/wands/wither_crystal.png', use: '合成凋零之杖·伤害型·单发所需（每柄需 5 颗）', source: '下界之星居中、末影水晶交替环绕', lore: '下界之星的光被末影水晶的裂缝一圈圈锁住，最后凝成这块会呼吸的暗色晶体。', pattern: ['NSN', 'SNS', 'NSN'], keys: { N: 'nether_star', S: 'end_crystal' } },
+            { name: '旋风宝石', icon: 'assets/img/wands/wind_gem.png', use: '合成风之杖·单发所需（每柄需 7 颗）', source: '由 9 根旋风棒合成', lore: '旋风人坠落时散落的骨屑被匠人碾成粉、重新熔铸，便成了这颗在指间不住打转的青色宝石。', pattern: ['###', '###', '###'], keys: { '#': 'breeze_rod' } },
+            { name: '雷电宝石', icon: 'assets/img/wands/thunder_gem.png', use: '合成雷击之杖所需（每柄需 7 颗）', source: '钻石块居中，紫水晶块环绕', lore: '雷电被封进晶体后仍不肯安分，每到雷雨夜，它便会在锦盒里轻轻跳动。', pattern: ['AAA', 'ADA', 'AAA'], keys: { A: 'amethyst_block', D: 'diamond_block' } },
+            { name: '终极末影珍珠', icon: 'assets/img/wands/ultra_enderball.png', use: '合成末影之杖的核心材料（7 颗环绕、中心无尽核心、下方木棍）', source: '龙头居中、两侧龙息，末影珍珠环绕', lore: '九颗末影珍珠在月光下彼此吸引、凝聚，成了这颗会在掌心微微震颤的珠子。', pattern: ['EEE', 'DHD', 'EEE'], keys: { E: 'ender_pearl', D: 'dragon_breath', H: 'dragon_head' } },
+            { name: '毁灭精华', icon: 'assets/img/wands/destroy_essence.png', use: '合成毁灭之杖所需（每柄需 5～7 颗）', source: '由 8 颗苦力怕头颅合成', lore: '每一次爆炸散尽之后，总会在地上留下一撮黑色的余烬——那便是它。', pattern: ['CCC', 'C C', 'CCC'], keys: { C: 'creeper_head' } }
+          ]
+        },
+        { heading: '烈焰系列' },
+        {
+          recipes: [
+            { name: '烈焰之杖·单发', icon: 'assets/img/wands/fire_single_wand.png', skill: '右键：单发一颗烈焰弹', use: '日常单体远程输出，消耗低、可持续施放', feature: '每次发射一颗烈焰弹，是烈焰系列升级的起点', lore: '它是烈焰系列的初代作品，朴素却可靠，无数更强的法杖都从它开始。', pattern: ['CCC', 'CMC', 'CSC'], keys: { C: 'flame_crystal', M: 'endless_core', S: 'stick' } },
+            { name: '烈焰之杖', icon: 'assets/img/wands/fireball_wand.png', skill: '右键：一排三发火焰弹', use: '中等距离群体压制，一发覆盖一片', feature: '每次平行齐发三颗火焰弹', lore: '三颗火焰弹齐发那一刻，第一个见到它的人以为自己面对的是一片火海。', pattern: ['###', '###', '###'], keys: { '#': 'fire_single_wand' } },
+            { name: '烈焰之杖·Mark I', icon: 'assets/img/wands/fireball_m1_wand.png', skill: '右键：一次连发 9 颗火焰弹', use: '高强度连发清场，冷却极短可连续使用', feature: '一次九发火焰弹，造价极高', lore: '九柄单发杖熔铸为一，只为让火焰来得更密、更快。', pattern: ['###', '###', '###'], keys: { '#': 'fireball_wand' } },
+            { name: '烈焰之杖·Mark II', icon: 'assets/img/wands/fireball_m2_wand.png', skill: '右键：一次连发 18 颗火焰弹', use: '终局级火力，成片清场与压制', feature: '一次十八发火焰弹，造价极高，冷却极短', lore: '十八道火焰弹成片倾泻而下时，连天空都会被映成暗红色。', hot: true, pattern: ['###', '###', '###'], keys: { '#': 'fireball_m1_wand' } },
+            { name: '烈焰之杖·Ultra', icon: 'assets/img/wands/fireball_ultra_wand.png', skill: '右键：一次连发 36 颗火焰弹', use: '终极火力，一次覆盖整片战场', feature: '一次三十六发火焰弹，造价极高，冷却极短', lore: '三十六个火点在天空同时亮起时，据说有人在那一刻看见了太阳坠地。', hot: true, pattern: ['###', '###', '###'], keys: { '#': 'fireball_m2_wand' } }
+          ]
+        },
+        { heading: '烈焰EX系列' },
+        {
+          recipes: [
+            { name: '烈焰之杖·EX·单发', icon: 'assets/img/wands/fireball_ex_single_wand.png', skill: '右键：发射一颗恶魂大火球', use: '一发送出一颗恶魂的大火球，命中处炸开一大片', feature: '每次一颗恶魂火球，飞行慢但威力厚重，会破坏方块', lore: '那颗火球升空时，整片天都被染成了橘色。', pattern: ['CCC', 'CWC', 'CCC'], keys: { C: 'flame_crystal', W: 'fireball_wand' } },
+            { name: '烈焰之杖·EX', icon: 'assets/img/wands/fireball_ex_wand.png', skill: '右键：一排三颗恶魂火球', use: '中距离区域压制，三颗火球把整条路封住', feature: '每次平行齐发三颗恶魂火球，会破坏方块', lore: '三颗火球并排升空时，下面的人以为太阳裂成了三份。', pattern: ['###', '###', '###'], keys: { '#': 'fireball_ex_single_wand' } },
+            { name: '烈焰之杖·EX·Mark I', icon: 'assets/img/wands/fireball_ex_m1_wand.png', skill: '右键：一次连发 5 颗恶魂火球', use: '一次覆盖整片山地，威力远超普通烈焰杖', feature: '一次五颗恶魂火球，会破坏方块，冷却极短', lore: '五颗火球同时落地，那里从此少了一座山。', pattern: ['###', '###', '###'], keys: { '#': 'fireball_ex_wand' } },
+            { name: '烈焰之杖·EX·Mark II', icon: 'assets/img/wands/fireball_ex_m2_wand.png', skill: '右键：一次连发 9 颗恶魂火球', use: '成片抹平战场，九颗大火球压过之处寸草不生', feature: '一次九颗恶魂火球，会破坏方块，冷却极短', lore: '九颗火球过后，天黑了整整一刻。', hot: true, pattern: ['###', '###', '###'], keys: { '#': 'fireball_ex_m1_wand' } },
+            { name: '烈焰之杖·EX·Ultra', icon: 'assets/img/wands/fireball_ex_ultra_wand.png', skill: '右键：一次连发 18 颗恶魂火球', use: '终极火力，一片区域连同地形一起烧穿', feature: '一次十八颗恶魂火球，会破坏方块，威力是普通烈焰杖的数十倍', lore: '十八颗火球升空的那一刻，据说有人开始在废墟上画新的地图。', hot: true, pattern: ['###', '###', '###'], keys: { '#': 'fireball_ex_m2_wand' } }
+          ]
+        },
+        { heading: '风系列' },
+        {
+          recipes: [
+            { name: '风之杖·单发', icon: 'assets/img/wands/wind_single_wand.png', skill: '右键：单发一颗风弹', use: '把敌人推开、打断进攻节奏或推动实体', feature: '以击退为主，伤害较低，不点火', lore: '杖身轻得几乎没有重量，挥动时只留下一声短促的风哨。', pattern: ['WWW', 'WCW', 'WBW'], keys: { W: 'wind_gem', C: 'endless_core', B: 'breeze_rod' } },
+            { name: '风之杖', icon: 'assets/img/wands/wind_wand.png', skill: '右键：一排三发风弹', use: '群体击退，把一片敌人一并推开', feature: '每次平行齐发三颗风弹', lore: '旅人说，站在它掀起的第三道疾风前，最凶悍的野兽也会被推出数丈。', pattern: ['###', '###', '###'], keys: { '#': 'wind_single_wand' } },
+            { name: '风之杖·Mark I', icon: 'assets/img/wands/wind_m1_wand.png', skill: '右键：一次连发 9 颗风弹', use: '强力群体击退与控场，冷却极短', feature: '一次九发风弹，造价极高', lore: '九道风汇成一场小型风暴，握着它的人仿佛把天空攥在了手里。', pattern: ['###', '###', '###'], keys: { '#': 'wind_wand' } },
+            { name: '风之杖·Mark II', icon: 'assets/img/wands/wind_m2_wand.png', skill: '右键：一次连发 18 颗风弹', use: '终局级控场，成片击退敌人', feature: '一次十八发风弹，造价极高，冷却极短', lore: '十八道疾风同时呼啸时，据说连飞鸟都只能任由它推着走。', hot: true, pattern: ['###', '###', '###'], keys: { '#': 'wind_m1_wand' } },
+            { name: '风之杖·Ultra', icon: 'assets/img/wands/wind_ultra_wand.png', skill: '右键：一次连发 36 颗风弹', use: '终极控场，一片敌人被一起推出视野', feature: '一次三十六发风弹，造价极高，冷却极短', lore: '三十六道风同时炸开的那一瞬，山谷里所有的树都朝同一个方向弯了下去。', hot: true, pattern: ['###', '###', '###'], keys: { '#': 'wind_m2_wand' } }
+          ]
+        },
+        { heading: '雷系列' },
+        {
+          recipes: [
+            { name: '雷击之杖', icon: 'assets/img/wands/lightning_wand.png', skill: '右键：召唤落雷', use: '远距精准打击单体，点杀远处目标或引燃其周围', feature: '瞬发无前摇，落雷直击准星所指', lore: '铸杖者曾立于山巅引雷入铜，雷光自此便封在了杖首。', pattern: ['TTT', 'TCT', 'TST'], keys: { T: 'thunder_gem', C: 'endless_core', S: 'stick' } },
+            { name: '雷霆风暴之杖', icon: 'assets/img/wands/storm_wand.png', skill: '右键：前方连环落雷', use: '清理前方成群怪物，范围压制', feature: '一次劈下三道落雷，覆盖面广', lore: '那一夜雷暴笼罩战场，敌军在接连的落雷中溃不成军。', pattern: ['###', '###', '###'], keys: { '#': 'lightning_wand' } }
+          ]
+        },
+        { heading: '毁灭系列' },
+        {
+          recipes: [
+            { name: '毁灭之杖·伤害型', icon: 'assets/img/wands/blast_wand.png', skill: '右键：前方落点爆炸', use: '准星落点定点爆破，适合在建筑或基地附近使用', feature: '半径 4 带火，对生物造成伤害，但不破坏方块', lore: '它原本是匠人开山用的工具，后来被改成了战场上的爆裂之器。', pattern: ['DDD', 'DCD', ' S '], keys: { D: 'destroy_essence', C: 'endless_core', S: 'stick' } },
+            { name: '毁灭之杖·破坏型', icon: 'assets/img/wands/annihilate_wand.png', skill: '右键：毁灭爆炸（会破坏方块）', use: '炸开地形、快速挖矿或清除障碍', feature: '半径 5 带火且会破坏方块，慎用于自家建筑', lore: '杖上的裂痕是被禁忌之力灼出的，它的第一任主人连同城堡一起消失了。', hot: true, pattern: ['DDD', 'DCD', 'DSD'], keys: { D: 'destroy_essence', C: 'endless_core', S: 'stick' } },
+            { name: '毁灭之杖·伤害型·投掷型', icon: 'assets/img/wands/blast_snow_wand.png', skill: '右键：掷出爆破雪球', use: '远程定点爆破，可越过障碍打击目标', feature: '掷出爆破雪球，命中处爆炸，对生物造成伤害但不破坏方块', lore: '为了把毁灭送到更远的地方，有人把它改成了掷出的雪球——落点，即是终局。', pattern: ['SSS', 'SBS', 'SSS'], keys: { S: 'snowball', B: 'blast_wand' } },
+            { name: '毁灭之杖·破坏型·投掷型', icon: 'assets/img/wands/annihilate_snow_wand.png', skill: '右键：掷出破坏爆破雪球', use: '远程炸开地形，隔着墙也能把目标区域拆平', feature: '掷出雪球，命中处半径 5 爆炸带火且破坏方块，慎用于自家建筑', lore: '把毁灭掷向远方，然后让远方也一并消失。', hot: true, pattern: ['SSS', 'SAS', 'SSS'], keys: { S: 'snowball', A: 'annihilate_wand' } }
+          ]
+        },
+        { heading: '末影系列' },
+        {
+          recipes: [
+            { name: '末影之杖', icon: 'assets/img/wands/blink_wand.png', skill: '右键：向前传送', use: '快速位移、逃生、越过障碍或登上高地', feature: '瞬移到准星落点，最远 32 格，自动避开墙壁', lore: '杖身由末影珍珠的精华凝成，踏出一步，人已在大地另一头。', pattern: ['UUU', 'UCU', 'USU'], keys: { U: 'ultra_enderball', C: 'endless_core', S: 'stick' } },
+            { name: '末影之杖·EX', icon: 'assets/img/wands/blink_ex_wand.png', skill: '右键：向前远距传送', use: '终局级位移，跨越大段地形或紧急脱身', feature: '最远 48 格，生存冷却仅 0.5 秒，自动避开墙壁', lore: '杖芯与末影珍珠共振到极致后，踏出一步便能跨越山与海。', hot: true, pattern: ['###', '###', '###'], keys: { '#': 'blink_wand' } }
+          ]
+        },
+        { heading: '元素与其他' },
+        {
+          recipes: [
+            { name: '点燃之杖', icon: 'assets/img/wands/fire_wand.png', skill: '右键：点燃视线目标', use: '点燃目标造成持续燃烧伤害，克制怕火生物', feature: '锁定视线内的单一目标，持续燃烧 8 秒', lore: '火种取自一处永不熄灭的地火，杖身至今仍带着灼人的余温。', noRecipe: true },
+            { name: '冻结之杖', icon: 'assets/img/wands/frost_wand.png', skill: '右键：冻结周围敌人', use: '被围时群体减速脱身，或控场拖住敌人', feature: '以自身为中心 6 格范围内施加缓慢与挖掘疲劳 5 秒', lore: '极北冰原的寒髓被封入杖中，所过之处连呼吸都会凝成白霜。', noRecipe: true },
+            { name: '剧毒之杖', icon: 'assets/img/wands/poison_wand.png', skill: '右键：使视线目标中毒', use: '对付成群生物，持续掉血压制血量', feature: '以自身为中心 8 格范围内中毒 8 秒，并立即造成一次伤害', lore: '密林深处的古老部族用它淬炼毒藤，被扫过的野兽往往来不及惨叫。', noRecipe: true },
+            { name: '雪球之杖', icon: 'assets/img/wands/barrage_wand.png', skill: '右键：扇形连发弹幕', use: '中近距离群体骚扰与输出，弹幕密集', feature: '一次扇形发射七枚雪球', lore: '雪山下的孩子曾用它在冬天打雪仗，直到有一天，它被带上了战场。', noRecipe: true }
+          ]
+        },
+        { heading: '凋零系列·伤害型' },
+        {
+          recipes: [
+            { name: '凋零之杖·伤害型·单发', icon: 'assets/img/wands/wither_single_wand.png', skill: '右键：单发一颗黑色凋零头', use: '远程单体打击，落点爆开并让周围生物染上凋零', feature: '每次发射一颗黑色凋零头，是伤害型分支的起点', lore: '黑骨在掌中发凉，第一次试杖的人说，那声音像是远方的钟被敲响了。', pattern: ['WWW', 'WCW', ' S '], keys: { W: 'wither_crystal', C: 'endless_core', S: 'stick' } },
+            { name: '凋零之杖·伤害型', icon: 'assets/img/wands/wither_wand.png', skill: '右键：一排三发凋零头', use: '中距离群体压制，一发打散一小片敌人', feature: '每次平行齐发三颗黑色凋零头，落点必爆但不破坏方块', lore: '三颗黑骨同时飞出的那一夜，山谷里的野兽再没敢靠近过那道火光。', pattern: ['###', '###', '###'], keys: { '#': 'wither_single_wand' } },
+            { name: '凋零之杖·伤害型·Mark I', icon: 'assets/img/wands/wither_m1_wand.png', skill: '右键：一次连发 9 颗凋零头', use: '高强度群体清场，九颗黑骨铺满前方', feature: '一次九发黑色凋零头，造价极高，冷却极短', lore: '九柄熔为一杖时，杖身第一次发出了不属于它的低鸣。', pattern: ['###', '###', '###'], keys: { '#': 'wither_wand' } },
+            { name: '凋零之杖·伤害型·Mark II', icon: 'assets/img/wands/wither_m2_wand.png', skill: '右键：一次连发 18 颗凋零头', use: '终局级火力，一次把整片区域压住', feature: '一次十八发黑色凋零头，造价极高，冷却极短', lore: '十八声爆炸几乎连成一声，活下来的人只记得眼前一白。', hot: true, pattern: ['###', '###', '###'], keys: { '#': 'wither_m1_wand' } },
+            { name: '凋零之杖·伤害型·Ultra', icon: 'assets/img/wands/wither_ultra_wand.png', skill: '右键：一次连发 36 颗凋零头', use: '终极火力，前方连天空都会被黑骨遮住', feature: '一次三十六发黑色凋零头，造价极高，冷却极短', lore: '三十六颗黑骨同时升空时，那片天空整整暗了一个时辰。', hot: true, pattern: ['###', '###', '###'], keys: { '#': 'wither_m2_wand' } }
+          ]
+        },
+        { heading: '凋零系列·破坏型' },
+        {
+          recipes: [
+            { name: '凋零之杖·破坏型·单发', icon: 'assets/img/wands/wither_ex_single_wand.png', skill: '右键：单发一颗危险凋零头', use: '远程拆解，一小块地形连同敌人一起抹掉', feature: '每次发射一颗蓝色危险凋零头，会破坏方块，慎用于自家建筑', lore: '蓝骨落地的地方，连影子都少了一截。', pattern: ['WWW', 'WCW', 'WSW'], keys: { W: 'wither_crystal', C: 'endless_core', S: 'stick' } },
+            { name: '凋零之杖·破坏型', icon: 'assets/img/wands/wither_ex_wand.png', skill: '右键：一排三发危险凋零头', use: '远程炸开地形，隔着距离把目标区域拆平', feature: '每次平行齐发三颗蓝色危险凋零头，命中处爆炸并破坏方块', lore: '三抹蓝色掠过之后，原本的岩壁只剩下一道斜坡。', pattern: ['###', '###', '###'], keys: { '#': 'wither_ex_single_wand' } },
+            { name: '凋零之杖·破坏型·Mark I', icon: 'assets/img/wands/wither_ex_m1_wand.png', skill: '右键：一次连发 9 颗危险凋零头', use: '大范围拆解，九颗蓝骨铺开的区域会被整片刮掉', feature: '一次九发危险凋零头，破坏力极强，冷却极短', lore: '那一次之后，地图上多了一个新的湖。', pattern: ['###', '###', '###'], keys: { '#': 'wither_ex_wand' } },
+            { name: '凋零之杖·破坏型·Mark II', icon: 'assets/img/wands/wither_ex_m2_wand.png', skill: '右键：一次连发 18 颗危险凋零头', use: '成片改造地形，十八颗蓝骨足以抹平一座小丘', feature: '一次十八发危险凋零头，破坏力极强，冷却极短', lore: '十八声连成一片的轰鸣过后，连鸟儿都找不到原来的山谷。', hot: true, pattern: ['###', '###', '###'], keys: { '#': 'wither_ex_m1_wand' } },
+            { name: '凋零之杖·破坏型·Ultra', icon: 'assets/img/wands/wither_ex_ultra_wand.png', skill: '右键：一次连发 36 颗危险凋零头', use: '终极拆解，一次把一大片地形抹成平地', feature: '一次三十六发危险凋零头，破坏力极限，冷却极短', lore: '三十六个蓝点同时熄灭时，有人对着那片废墟说，这里本来有座城。', hot: true, pattern: ['###', '###', '###'], keys: { '#': 'wither_ex_m2_wand' } }
+          ]
+        },
+        { heading: '界面与素材' },
+        {
+          imgs: [
+            { img: 'assets/img/innovaage-wand-shot-1.jpg', alt: '配方查询面板：毁灭之杖系列四把法杖列表，左侧为系列分类' },
+            { img: 'assets/img/innovaage-wand-shot-2.jpg', alt: '配方查询面板：烈焰之杖系列，雪地松林背景' }
+          ]
+        },
+        {
+          imgs: [
+            { img: 'assets/img/innovaage-wand-shot-3.png', alt: '多把法杖的像素图标合集，紫、蓝、橙金等配色' },
+            { img: 'assets/img/innovaage-wand-shot-4.png', alt: '毁灭精华与凋零结晶两枚新材料图标' }
+          ]
+        }
+      ]
     }
   };
 
@@ -2962,8 +3172,58 @@
       }
     });
 
+    function matOf(key) {
+      var mats = work.recipeMats || {};
+      if (key && typeof key === 'object') return key;
+      return mats[key] || { name: String(key || '') };
+    }
+
+    function renderRecipeCard(r) {
+      var body;
+      if (r.noRecipe) {
+        body = '<div class="recipe-none">无合成配方 · 创造栏获取</div>';
+      } else {
+        var cells = r.pattern.map(function (row) {
+          return '<div class="recipe-row">' + row.split('').map(function (sym) {
+            if (sym === ' ') return '<span class="recipe-cell recipe-cell--empty"></span>';
+            var k = matOf(r.keys[sym]);
+            if (k.icon) {
+              return '<span class="recipe-cell" title="' + esc(k.name) + '"><img src="' + esc(k.icon) + '" alt="' + esc(k.name) + '" decoding="async"></span>';
+            }
+            return '<span class="recipe-cell recipe-cell--txt" title="' + esc(k.name) + '">' + esc(k.short || k.name) + '</span>';
+          }).join('') + '</div>';
+        }).join('');
+        body = '<div class="recipe-craft">' +
+          '<div class="recipe-grid3">' + cells + '</div>' +
+          '<span class="recipe-arrow" aria-hidden="true">→</span>' +
+          '<span class="recipe-out">' +
+            '<span class="recipe-cell" title="' + esc(r.name) + '">' +
+              (r.icon ? '<img src="' + esc(r.icon) + '" alt="' + esc(r.name) + '" decoding="async">' : '') +
+            '</span>' +
+            '<span class="recipe-out__name">' + escMark(r.name) + '</span>' +
+          '</span></div>';
+      }
+      var hot = r.hot ? ' recipe-card--hot' : '';
+      return '<div class="recipe-card' + hot + '">' +
+        '<div class="recipe-card__head">' +
+          (r.icon ? '<img class="recipe-card__icon" src="' + esc(r.icon) + '" alt="' + esc(r.name) + '" decoding="async">' : '') +
+          '<div class="recipe-card__meta">' +
+            '<span class="recipe-card__name">' + escMark(r.name) + '</span>' +
+            (r.skill ? '<span class="recipe-card__skill">' + escMark(r.skill) + '</span>' : '') +
+            (r.use ? '<p class="recipe-card__line"><span class="recipe-card__tag">用途</span>' + escMark(r.use) + '</p>' : '') +
+            (r.feature ? '<p class="recipe-card__line"><span class="recipe-card__tag">特点</span>' + escMark(r.feature) + '</p>' : '') +
+            (r.source ? '<p class="recipe-card__line"><span class="recipe-card__tag">来源</span>' + escMark(r.source) + '</p>' : '') +
+            (r.lore ? '<p class="recipe-card__lore">' + escMark(r.lore) + '</p>' : '') +
+          '</div>' +
+        '</div>' + body + '</div>';
+    }
+
     function renderItem(b) {
       if (typeof b === 'string') return '<p>' + escMark(b) + '</p>';
+
+      if (b.recipes && b.recipes.length) {
+        return '<div class="recipe-grid">' + b.recipes.map(renderRecipeCard).join('') + '</div>';
+      }
 
       if (b.list) {
         return '<ul class="feature-list">' + b.list.map(function (li) {
@@ -4131,6 +4391,98 @@
   }
 
   /* ---------- 启动 ---------- */
+  function initPaperPointer() {
+    const motion = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+    const body = document.body;
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    if (!context) return;
+
+    canvas.className = 'paper-points';
+    canvas.setAttribute('aria-hidden', 'true');
+    body.prepend(canvas);
+
+    const radius = 116;
+    let pointer = null;
+    let frame = 0;
+
+    function paint() {
+      frame = 0;
+      if (!pointer) return;
+
+      const width = document.documentElement.clientWidth;
+      const height = window.innerHeight;
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      const pixelWidth = Math.round(width * scale);
+      const pixelHeight = Math.round(height * scale);
+      if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+        canvas.width = pixelWidth;
+        canvas.height = pixelHeight;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+      }
+
+      const style = getComputedStyle(body);
+      const spacing = parseFloat(style.getPropertyValue('--bg-dot-size')) || 30;
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      context.clearRect(0, 0, width, height);
+      context.fillStyle = style.getPropertyValue('--bg-dot');
+      context.beginPath();
+
+      function dot(x, y) {
+        context.moveTo(x + 1, y);
+        context.arc(x, y, 1, 0, Math.PI * 2);
+      }
+
+      for (let y = spacing / 2; y < height; y += spacing) {
+        for (let x = spacing / 2; x < width; x += spacing) {
+          const dx = x - pointer.x;
+          const dy = y - pointer.y;
+          const distance = Math.hypot(dx, dy);
+          const strength = Math.max(0, 1 - distance / radius);
+          const offset = 7 * strength * strength;
+          if (offset < 1) {
+            dot(x, y);
+            continue;
+          }
+
+          const axisX = distance ? dx / distance : 1;
+          const axisY = distance ? dy / distance : 0;
+          dot(x - axisX * offset, y - axisY * offset);
+          dot(x + axisX * offset, y + axisY * offset);
+        }
+      }
+
+      context.fill();
+      body.classList.add('has-paper-pointer');
+    }
+
+    function schedulePaint() {
+      if (pointer && !frame) frame = requestAnimationFrame(paint);
+    }
+
+    function resetPaper() {
+      pointer = null;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      body.classList.remove('has-paper-pointer');
+    }
+
+    window.addEventListener('pointermove', (event) => {
+      if (!motion.matches || event.pointerType !== 'mouse') return;
+      pointer = { x: event.clientX, y: event.clientY };
+      schedulePaint();
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', resetPaper);
+    window.addEventListener('blur', resetPaper);
+    window.addEventListener('resize', schedulePaint, { passive: true });
+    motion.addEventListener('change', resetPaper);
+    new MutationObserver(schedulePaint).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+  }
+
   function boot() {
     // 公告是外部数据，先读完再渲染，避免列表空一帧
     loadContent().then(start, start);
@@ -4165,6 +4517,7 @@
     initAnalytics();
     initSearch();
     initReveal();
+    initPaperPointer();
     initPwa();
     initBackToTop();
     initCyberCat();
