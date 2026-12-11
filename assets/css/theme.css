@@ -36,10 +36,16 @@
   /* 强调色：终末地是黑 + 黄 */
   --ink:       #1a1c20;   /* 实心黑：主按钮、标签底 */
   --ink-fg:    #ffffff;   /* 黑底上的字 */
-  --gold:      #61a5ff;   /* 浅蓝：标记线、编号、当前态（工作室代表色） */
-  --gold-dk:   #1f6fe0;
-  --gold-soft: #eef5ff;   /* 蓝底浅色块 */
-  --accent-solid: #2f7cf6;   /* 实心蓝：按钮底、标签底（配白字） */
+  --gold:      #2f6bff;   /* 浅蓝：标记线、编号、当前态（工作室代表色） */
+  --gold-dk:   #1d4fd8;
+  --gold-soft: #eaf0ff;   /* 蓝底浅色块 */
+  --accent-solid: #2f6bff;   /* 实心蓝：按钮底、标签底（配白字） */
+
+  --signal: #1d4fd8;
+
+  --module-shadow: 0 6px 20px rgba(18, 37, 72, .07);
+
+  --module-border: transparent;
 
   /* 功能色 */
   --green:     #1f7a45;
@@ -79,7 +85,8 @@
           "Courier New", monospace;
 
   /* 展示字体：只给超大英文标题用。拉丁优先，避免中文歌特体把字母拉宽 */
-  --display: "Helvetica Neue", Helvetica, "Arial Narrow", Arial,
+  --pixel: "Silkscreen", var(--font);
+  --display: "Barlow Condensed", "Helvetica Neue", Helvetica, "Arial Narrow", Arial,
              "Segoe UI", system-ui, sans-serif;
 
   /* 右下角切角的腿长（各组件可自行覆盖） */
@@ -93,9 +100,9 @@
   --btn-ghost-bg:     #ffffff;
   --btn-ghost-fg:     #1a1c20;
   --btn-ghost-border: #1a1c20;
-  --btn-gold-bg:     #2f7cf6;
+  --btn-gold-bg:     #2f6bff;
   --btn-gold-fg:     #ffffff;
-  --btn-gold-border: #2f7cf6;
+  --btn-gold-border: #2f6bff;
 
   /* 输入框 */
   --input-bg:     #ffffff;
@@ -137,10 +144,17 @@
 
     --ink:       #f0f2f5;
     --ink-fg:    #0e1013;
-    --gold:      #7fb6ff;
-    --gold-dk:   #b3d2ff;
+    --gold:      #6f9bff;
+    --gold-dk:   #a9c2ff;
     --gold-soft: #16283f;
-    --accent-solid: #3d84f0;
+    --accent-solid: #3d72ff;
+
+    --signal: #d8ff3d;
+    --pixel: "Silkscreen", var(--font);
+
+    --module-shadow: none;
+
+    --module-border: var(--line);
 
     --green:     #4cb87a;
     --green-dk:  #2f8a55;
@@ -173,9 +187,9 @@
     --btn-ghost-bg:     transparent;
     --btn-ghost-fg:     #eef1f5;
     --btn-ghost-border: #3a414b;
-    --btn-gold-bg:     #3d84f0;
+    --btn-gold-bg:     #2b5cda;
     --btn-gold-fg:     #ffffff;
-    --btn-gold-border: #3d84f0;
+    --btn-gold-border: #2b5cda;
 
     --input-bg:     #16191e;
     --input-border: #3a414b;
@@ -211,10 +225,14 @@ html[data-theme="light"] {
   --body-ink:  #2b3038;   /* 正文：深灰，比 --text-dim 清楚 */
   --ink:       #1a1c20;
   --ink-fg:    #ffffff;
-  --gold:      #61a5ff;
-  --gold-dk:   #1f6fe0;
-  --gold-soft: #eef5ff;
-  --accent-solid: #2f7cf6;   /* 实心蓝：按钮底、标签底（配白字） */
+  --gold:      #2f6bff;
+  --gold-dk:   #1d4fd8;
+  --gold-soft: #eaf0ff;
+  --accent-solid: #2f6bff;   /* 实心蓝：按钮底、标签底（配白字） */
+  --signal: #1d4fd8;
+  --pixel: "Silkscreen", var(--font);
+  --module-shadow: 0 6px 20px rgba(18, 37, 72, .07);
+  --module-border: transparent;
   --green:     #1f7a45;
   --green-dk:  #155c33;
   --redstone:  #c0392b;
@@ -243,9 +261,9 @@ html[data-theme="light"] {
   --btn-ghost-bg:     #ffffff;
   --btn-ghost-fg:     #1a1c20;
   --btn-ghost-border: #1a1c20;
-  --btn-gold-bg:     #2f7cf6;
+  --btn-gold-bg:     #2f6bff;
   --btn-gold-fg:     #ffffff;
-  --btn-gold-border: #2f7cf6;
+  --btn-gold-border: #2f6bff;
   --input-bg:     #ffffff;
   --input-border: #c9ced6;
   --focus-ring:   rgba(97, 165, 255, .45);
@@ -273,10 +291,14 @@ html[data-theme="dark"] {
   --body-ink:  #c9cfd8;
   --ink:       #f0f2f5;
   --ink-fg:    #0e1013;
-  --gold:      #7fb6ff;
-  --gold-dk:   #b3d2ff;
+  --gold:      #6f9bff;
+  --gold-dk:   #a9c2ff;
   --gold-soft: #16283f;
-  --accent-solid: #3d84f0;
+  --accent-solid: #3d72ff;
+  --signal: #d8ff3d;
+  --pixel: "Silkscreen", var(--font);
+  --module-shadow: none;
+  --module-border: var(--line);
   --green:     #4cb87a;
   --green-dk:  #2f8a55;
   --redstone:  #e2685a;
@@ -305,9 +327,9 @@ html[data-theme="dark"] {
   --btn-ghost-bg:     transparent;
   --btn-ghost-fg:     #eef1f5;
   --btn-ghost-border: #3a414b;
-  --btn-gold-bg:     #3d84f0;
+  --btn-gold-bg:     #2b5cda;
   --btn-gold-fg:     #ffffff;
-  --btn-gold-border: #3d84f0;
+  --btn-gold-border: #2b5cda;
   --input-bg:     #16191e;
   --input-border: #3a414b;
   --focus-ring:   rgba(127, 182, 255, .35);

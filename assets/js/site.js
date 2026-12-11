@@ -3851,7 +3851,7 @@
     panel.className = 'nav-mega';
     panel.id = 'nav-mega';
     panel.setAttribute('aria-hidden', 'true');
-    header.appendChild(panel);
+    header.after(panel);
 
 
     var links = Array.prototype.slice.call(nav.querySelectorAll('a[data-nav]'));
@@ -3957,7 +3957,7 @@
       if (e.key === 'Escape') close(0);
     });
     document.addEventListener('click', function (e) {
-      if (!header.contains(e.target)) close(0);
+      if (!header.contains(e.target) && !panel.contains(e.target)) close(0);
     });
     wide.addEventListener('change', function () { if (!wide.matches) close(0); });
   }
@@ -4339,7 +4339,7 @@
     initCyberCat();
     initPageIndex();
     initStatCount();
-    initPaperPointer();
+    if (document.body.dataset.page !== "home") initPaperPointer();
   }
 
   function bootAfterContent() {
