@@ -730,10 +730,11 @@
       return fetch(path, { cache: 'no-cache' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
-          if (!data) return;
+          if (!data) return null;
           var list = data[key] || data;
           return Array.isArray(list) ? list : null;
-        });
+        })
+        .catch(function () { return null; });
     }
 
     return Promise.all([
@@ -1486,8 +1487,13 @@
           t.setAttribute('aria-selected', on ? 'true' : 'false');
         });
 
-        panels.forEach(function (p) {
-          p.hidden = p.id !== id;
+        panels.forEach(function (p, idx) {
+          var on = p.id === id;
+          p.hidden = !on;
+          if (boxed && on) {
+            var head = p.querySelector('.section-head');
+            if (head) head.setAttribute('data-sec-num', ('0' + (idx + 1)).slice(-2));
+          }
         });
 
         placeInk(tab);
@@ -1708,8 +1714,18 @@
     function show(n) {
       var next = (n + slides.length) % slides.length;
       if (next === cur) return;
-      slides[cur].classList.remove('is-active');
-      slides[next].classList.add('is-active');
+      var leaving = slides[cur];
+      var incoming = slides[next];
+      if (incoming._leaveTimer) { clearTimeout(incoming._leaveTimer); incoming._leaveTimer = 0; }
+      incoming.classList.remove('is-leaving');
+      leaving.classList.add('is-leaving');
+      leaving.classList.remove('is-active');
+      incoming.classList.add('is-active');
+      if (leaving._leaveTimer) clearTimeout(leaving._leaveTimer);
+      leaving._leaveTimer = setTimeout(function () {
+        leaving.classList.remove('is-leaving');
+        leaving._leaveTimer = 0;
+      }, 1250);
       cur = next;
     }
 
@@ -1723,7 +1739,11 @@
 
     // 从往返缓存回来时重置，避免几张图同时是 active
     window.addEventListener('pageshow', function () {
-      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === cur); });
+      slides.forEach(function (s, i) {
+        if (s._leaveTimer) { clearTimeout(s._leaveTimer); s._leaveTimer = 0; }
+        s.classList.remove('is-leaving');
+        s.classList.toggle('is-active', i === cur);
+      });
     });
 
     // 页面卸载前清掉计时器
@@ -2271,8 +2291,15 @@
 
     document.title = work.name + ' | 创想时代开发组';
 
-    // 顶图就用这件作品的封面（和下面那张完整封面是同一张）
-    buildHeroFigure($('#work-head'), work.cover);
+    // 顶图优先用 poster；没有 poster 时用 cover 但做模糊暗化背景，避免与下方主预览图重复呈现两张清晰图
+    var headEl = $('#work-head');
+    if (work.poster) {
+      if (headEl) headEl.classList.remove('hero--work-blur');
+      buildHeroFigure(headEl, work.poster);
+    } else {
+      if (headEl) headEl.classList.add('hero--work-blur');
+      buildHeroFigure(headEl, work.cover);
+    }
 
     // 标记 JS 真的跑通了。
     // 页面里有一份写死的兜底内容，长得和渲染结果几乎一样，
@@ -2738,52 +2765,30 @@
     });
   }
 
-  /* ---------- 页面切换动效 ----------
-     进场靠 CSS 的 page-in 动画，这里只管两件事：
-       1. 点站内链接时先播 0.2 秒的离场态，再真正跳转
-       2. 从往返缓存回来（浏览器后退）时把离场态清掉，别让页面停在全透明
-     以下情况一律不拦：新窗口、下载、外站、页内锚点、按住修饰键点击。 */
-  function initPageTransition() {
-    // 浏览器自带跨页过渡时交给 CSS（@view-transition），别再叠一层蒙版
-    if ('onpageswap' in window) return;
+  /* ---------- 手机抽屉菜单（锁滚动 / Esc 关闭 / 焦点管理） ---------- */
+  function initMobileDrawer() {
+    var toggle = $('#mnav-toggle');
+    if (!toggle) return;
+    var btn = $('.mnav-btn');
+    var firstLink = $('.mnav-links a');
 
-    var body = document.body;
-    var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    function sync() {
+      var open = !!toggle.checked;
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) {
+        if (firstLink) setTimeout(function () { firstLink.focus(); }, 20);
+      } else if (btn) {
+        if (!btn.hasAttribute('tabindex')) btn.setAttribute('tabindex', '0');
+        btn.focus();
+      }
+    }
 
-    function clearLeaving() { body.classList.remove('is-leaving'); }
-
-    // 返回 / 前进时清掉，避免停在透明状态
-    window.addEventListener('pageshow', clearLeaving);
-    window.addEventListener('pagehide', clearLeaving);
-
-    document.addEventListener('click', function (e) {
-      if (e.defaultPrevented || e.button !== 0) return;
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      // 动画被关掉时直接放行，不做任何延迟
-      if (REDUCED && REDUCED.matches) return;
-
-      var a = e.target && e.target.closest ? e.target.closest('a') : null;
-      if (!a) return;
-      if (a.target === '_blank' || a.hasAttribute('download')) return;
-
-      var href = a.getAttribute('href');
-      if (!href || href.charAt(0) === '#') return;
-      if (/^(mailto:|tel:|javascript:)/i.test(href)) return;
-
-      var url;
-      try { url = new URL(a.href, location.href); } catch (err) { return; }
-      if (url.origin !== location.origin) return;
-      // 同页只换锚点的不拦
-      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
-
-      e.preventDefault();
-      body.classList.add('is-leaving');
-      setTimeout(function () { location.href = a.href; }, 200);
-
-      // 兜底：万一上面那次跳转被浏览器拦了，2 秒后把页面恢复回来
-      setTimeout(function () {
-        if (document.visibilityState !== 'hidden') clearLeaving();
-      }, 2000);
+    toggle.addEventListener('change', sync);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toggle.checked) {
+        toggle.checked = false;
+        sync();
+      }
     });
   }
 
@@ -3719,10 +3724,11 @@
 
     var targets = $$('.section-head, .showcase > *, .work-band, .topic-band, .panel, .work-pager, .ms-shots, .officer');
 
-    targets.forEach(function (el, i) {
+    targets.forEach(function (el) {
       if (el.closest('.hero')) return;
       el.setAttribute('data-reveal', '');
-      el.style.setProperty('--reveal-delay', (i % 4) * 60 + 'ms');
+      var sibIndex = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty('--reveal-delay', (Math.max(0, sibIndex) % 4) * 60 + 'ms');
     });
 
     var io = new IntersectionObserver(function (entries) {
@@ -3757,6 +3763,23 @@
       ] },
       { title: '页尾', links: [
         { t: '想一起做点东西？', h: 'index.html#join-cta' }
+      ] }
+    ],
+    works: [
+      { title: '作品分类', links: [
+        { t: '系列作品专题页', h: 'works.html#panel-home' },
+        { t: '代表作品', h: 'works.html#panel-works' },
+        { t: '尚未正式发布的测试组件', h: 'works.html#panel-tests' }
+      ] },
+      { title: '专题页', links: [
+        { t: '创想之都', h: 'city.html' },
+        { t: '梦海旅者', h: 'mengsea.html' },
+        { t: '无人区跑酷', h: 'work-rich.html?id=uransch' },
+        { t: '仿真工艺系列材质', h: 'work-rich.html?id=fangzhen-tech' }
+      ] },
+      { title: '相关', links: [
+        { t: '开放代投业务', h: 'join.html#panel-invest' },
+        { t: '工具箱', h: 'tools.html' }
       ] }
     ],
     news: [
@@ -4079,10 +4102,9 @@
   }
 
   /* ---------- 首屏数字：进视口时从 0 滚到目标值 ----------
-     只处理「数字开头 + 后缀」的项（2016 / 5000 万+ / 80+），
-     带汉字前缀的「近 10 年」「TOP 20」原样不动，绝不改文案。 */
+     仅处理带 data-count 的数量项（如 5000 万+、80+），年份 2016 等不做计数。 */
   function initStatCount() {
-    var stats = $$('.hero-stats .stat b');
+    var stats = $$('.hero-stats .stat b[data-count]');
     if (!stats.length) return;
 
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -4130,9 +4152,10 @@
     });
   }
 
-  /* ---------- 启动 ---------- */
+  /* ---------- 点阵背景交互画布 ---------- */
   function initPaperPointer() {
     const motion = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+    const darkScheme = matchMedia('(prefers-color-scheme: dark)');
     const body = document.body;
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d');
@@ -4143,57 +4166,116 @@
     body.prepend(canvas);
 
     const radius = 116;
+    const dirtyPad = radius + 24;
     let pointer = null;
+    let prevPointer = null;
     let frame = 0;
+    let needsFullPaint = true;
+    let cachedSpacing = 30;
+    let cachedColor = '';
+    let viewW = 0;
+    let viewH = 0;
+    let viewScale = 1;
 
-    function paint() {
-      frame = 0;
-      if (!pointer) return;
+    function refreshStyle() {
+      const style = getComputedStyle(body);
+      cachedSpacing = parseFloat(style.getPropertyValue('--bg-dot-size')) || 30;
+      cachedColor = style.getPropertyValue('--bg-dot').trim();
+      needsFullPaint = true;
+    }
 
+    function ensureSize() {
       const width = document.documentElement.clientWidth;
       const height = window.innerHeight;
       const scale = Math.min(window.devicePixelRatio || 1, 2);
       const pixelWidth = Math.round(width * scale);
       const pixelHeight = Math.round(height * scale);
-      if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+      if (canvas.width !== pixelWidth || canvas.height !== pixelHeight || viewW !== width || viewH !== height || viewScale !== scale) {
         canvas.width = pixelWidth;
         canvas.height = pixelHeight;
         canvas.style.width = width + 'px';
         canvas.style.height = height + 'px';
+        viewW = width;
+        viewH = height;
+        viewScale = scale;
+        needsFullPaint = true;
       }
+    }
 
-      const style = getComputedStyle(body);
-      const spacing = parseFloat(style.getPropertyValue('--bg-dot-size')) || 30;
-      context.setTransform(scale, 0, 0, scale, 0, 0);
-      context.clearRect(0, 0, width, height);
-      context.fillStyle = style.getPropertyValue('--bg-dot');
+    function drawRegion(x0, y0, x1, y1) {
+      const rx0 = Math.max(0, Math.floor(x0));
+      const ry0 = Math.max(0, Math.floor(y0));
+      const rx1 = Math.min(viewW, Math.ceil(x1));
+      const ry1 = Math.min(viewH, Math.ceil(y1));
+      if (rx1 <= rx0 || ry1 <= ry0) return;
+
+      context.save();
+      context.beginPath();
+      context.rect(rx0, ry0, rx1 - rx0, ry1 - ry0);
+      context.clip();
+      context.clearRect(rx0, ry0, rx1 - rx0, ry1 - ry0);
+      context.fillStyle = cachedColor;
       context.beginPath();
 
-      function dot(x, y) {
-        context.moveTo(x + 1, y);
-        context.arc(x, y, 1, 0, Math.PI * 2);
-      }
+      const spacing = cachedSpacing;
+      const startY = Math.max(spacing / 2, Math.floor((ry0 - 10 - spacing / 2) / spacing) * spacing + spacing / 2);
+      const endY = Math.min(viewH, ry1 + 10);
+      const startX = Math.max(spacing / 2, Math.floor((rx0 - 10 - spacing / 2) / spacing) * spacing + spacing / 2);
+      const endX = Math.min(viewW, rx1 + 10);
 
-      for (let y = spacing / 2; y < height; y += spacing) {
-        for (let x = spacing / 2; x < width; x += spacing) {
+      for (let y = startY; y < endY; y += spacing) {
+        for (let x = startX; x < endX; x += spacing) {
           const dx = x - pointer.x;
           const dy = y - pointer.y;
           const distance = Math.hypot(dx, dy);
           const strength = Math.max(0, 1 - distance / radius);
           const offset = 7 * strength * strength;
           if (offset < 1) {
-            dot(x, y);
+            context.moveTo(x + 1, y);
+            context.arc(x, y, 1, 0, Math.PI * 2);
             continue;
           }
-
           const axisX = distance ? dx / distance : 1;
           const axisY = distance ? dy / distance : 0;
-          dot(x - axisX * offset, y - axisY * offset);
-          dot(x + axisX * offset, y + axisY * offset);
+          const ax = x - axisX * offset;
+          const ay = y - axisY * offset;
+          const bx = x + axisX * offset;
+          const by = y + axisY * offset;
+          context.moveTo(ax + 1, ay);
+          context.arc(ax, ay, 1, 0, Math.PI * 2);
+          context.moveTo(bx + 1, by);
+          context.arc(bx, by, 1, 0, Math.PI * 2);
         }
       }
 
       context.fill();
+      context.restore();
+    }
+
+    function paint() {
+      frame = 0;
+      if (!pointer) return;
+      ensureSize();
+      context.setTransform(viewScale, 0, 0, viewScale, 0, 0);
+
+      if (needsFullPaint || !prevPointer) {
+        drawRegion(0, 0, viewW, viewH);
+        needsFullPaint = false;
+      } else {
+        // 只重画上一帧和当前帧鼠标周围的局部区域
+        const minX = Math.min(prevPointer.x, pointer.x) - dirtyPad;
+        const minY = Math.min(prevPointer.y, pointer.y) - dirtyPad;
+        const maxX = Math.max(prevPointer.x, pointer.x) + dirtyPad;
+        const maxY = Math.max(prevPointer.y, pointer.y) + dirtyPad;
+        if ((maxX - minX) * (maxY - minY) > viewW * viewH * 0.5) {
+          drawRegion(prevPointer.x - dirtyPad, prevPointer.y - dirtyPad, prevPointer.x + dirtyPad, prevPointer.y + dirtyPad);
+          drawRegion(pointer.x - dirtyPad, pointer.y - dirtyPad, pointer.x + dirtyPad, pointer.y + dirtyPad);
+        } else {
+          drawRegion(minX, minY, maxX, maxY);
+        }
+      }
+
+      prevPointer = { x: pointer.x, y: pointer.y };
       body.classList.add('has-paper-pointer');
     }
 
@@ -4203,11 +4285,14 @@
 
     function resetPaper() {
       pointer = null;
+      prevPointer = null;
+      needsFullPaint = true;
       cancelAnimationFrame(frame);
       frame = 0;
       body.classList.remove('has-paper-pointer');
     }
 
+    refreshStyle();
     window.addEventListener('pointermove', (event) => {
       if (!motion.matches || event.pointerType !== 'mouse') return;
       pointer = { x: event.clientX, y: event.clientY };
@@ -4215,25 +4300,26 @@
     }, { passive: true });
     document.documentElement.addEventListener('pointerleave', resetPaper);
     window.addEventListener('blur', resetPaper);
-    window.addEventListener('resize', schedulePaint, { passive: true });
+    window.addEventListener('resize', () => { needsFullPaint = true; schedulePaint(); }, { passive: true });
     motion.addEventListener('change', resetPaper);
-    new MutationObserver(schedulePaint).observe(document.documentElement, {
+    darkScheme.addEventListener('change', () => { refreshStyle(); schedulePaint(); });
+    new MutationObserver(() => { refreshStyle(); schedulePaint(); }).observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-theme']
     });
   }
 
   function boot() {
-    // 公告是外部数据，先读完再渲染，避免列表空一帧
-    loadContent().then(start, start);
+    // 交互与首屏视觉不等待 JSON，DOM 就绪后立即启用
+    bootImmediate();
+    // 数据到达后再渲染依赖内容 JSON 的区块与后续增强
+    loadContent().then(bootAfterContent, bootAfterContent);
   }
 
-  function start() {
+  function bootImmediate() {
     markActiveNav();
     fillYear();
     applyConfigToDom();
-    renderAnnouncements();
-    initNoticeFilter();
     initTabs();
     initCopy();
     initSurvey();
@@ -4245,26 +4331,32 @@
     // 视差要等上面把子页面的 .hero-figure 建出来之后再挂，
     // 否则子页面此时还没有这个元素，监听会落空。
     initHeroParallax();
+    initNavMenus();
+    initMobileDrawer();
+    initAnalytics();
+    initPwa();
+    initBackToTop();
+    initCyberCat();
+    initPageIndex();
+    initStatCount();
+    initPaperPointer();
+  }
+
+  function bootAfterContent() {
+    renderAnnouncements();
+    initNoticeFilter();
     initShowcase();
     initWorkDetail();
     initRichWork();
     initDetailShare();
-    initNavMenus();
     initHomeShare();
+    initArticle();
+    initSearch();
+    // 以下依赖渲染后的 DOM
     initImageStates();
     initZoomGallery();
     initAnchorToc();
-    initAnalytics();
-    initSearch();
     initReveal();
-    initPaperPointer();
-    initPwa();
-    initBackToTop();
-    initCyberCat();
-    initPageTransition();
-    initPageIndex();
-    initArticle();
-    initStatCount();
   }
 
   if (document.readyState === 'loading') {

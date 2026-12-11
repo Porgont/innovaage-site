@@ -25,7 +25,6 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#61a5ff">
 <!-- 主题：在页面渲染前决定用哪套，避免刷新时闪一下 -->
 <script>
 (function () {
@@ -36,9 +35,9 @@
 })();
 </script>
 <link rel="preload" href="assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261345">
-<link rel="stylesheet" href="assets/css/theme.css?v=20261345">
-<link rel="stylesheet" href="assets/css/style.css?v=20261345">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261348">
+<link rel="stylesheet" href="assets/css/theme.css?v=20261348">
+<link rel="stylesheet" href="assets/css/style.css?v=20261348">
   <link rel="alternate" type="application/rss+xml" title="创想时代开发组 · 公告" href="feed.xml">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"创想时代开发组","alternateName":"Innova-Age Development Team","url":"https://innovaage.cn/","logo":"https://innovaage.cn/assets/img/logo-mark.png","foundingDate":"2016-03-10","description":"专注 Minecraft 基岩版（MCBE）的资源创作团队，作品类型覆盖地图、皮肤、光影、材质与 Addon。","sameAs":["https://space.bilibili.com/488348167"]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"创想时代开发组 · 官网","url":"https://innovaage.cn/","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"创想时代开发组"}}</script>
@@ -113,7 +112,7 @@
 
   <!-- ============ Hero：整幅大图 + 覆盖文字 ============ -->
   <section class="hero hero--banner">
-    <!-- 背景大图：路径在 assets/js/site.js?v=20261345 的 heroImage，留空则整块自动隐藏 -->
+    <!-- 背景大图：路径在 assets/js/site.js?v=20261348 的 heroImage，留空则整块自动隐藏 -->
     <div class="hero-figure" id="hero-figure" aria-hidden="true"></div>
     <div class="hero-veil" aria-hidden="true"></div>
 
@@ -144,9 +143,9 @@
 
       <div class="hero-stats">
         <div class="stat"><b>2016</b><span>3 月 10 日正式成立</span></div>
-        <div class="stat"><b>5000 万+</b><span>中国版总下载量</span></div>
+        <div class="stat"><b data-count>5000 万+</b><span>中国版总下载量</span></div>
         <div class="stat"><b>近 10 年</b><span>持续创作</span></div>
-        <div class="stat"><b>80+</b><span>当前成员数</span></div>
+        <div class="stat"><b data-count>80+</b><span>当前成员数</span></div>
         <div class="stat"><b>TOP 20</b><span>开发者贡献值排名</span><em class="stat-when">2026 年 7 月、8 月</em></div>
       </div>
     </div>
@@ -162,7 +161,10 @@
 
       <div class="more-grid">
         <a class="more-card" href="works.html">
-          <img src="assets/img/jog-hero-works.jpg" width="2730" height="1536" alt="" loading="lazy" decoding="async">
+          <picture>
+            <source srcset="assets/img/jog-hero-works-800.webp" type="image/webp">
+            <img src="assets/img/jog-hero-works.jpg" width="800" height="450" alt="" loading="lazy" decoding="async">
+          </picture>
           <span class="more-card__veil" aria-hidden="true"></span>
           <span class="more-card__body">
             <span class="more-card__en">Works</span>
@@ -172,7 +174,10 @@
         </a>
 
         <a class="more-card" href="news.html">
-          <img src="assets/img/jog-hero-news.jpg" width="2730" height="1536" alt="" loading="lazy" decoding="async">
+          <picture>
+            <source srcset="assets/img/jog-hero-news-800.webp" type="image/webp">
+            <img src="assets/img/jog-hero-news.jpg" width="800" height="450" alt="" loading="lazy" decoding="async">
+          </picture>
           <span class="more-card__veil" aria-hidden="true"></span>
           <span class="more-card__body">
             <span class="more-card__en">News</span>
@@ -182,7 +187,10 @@
         </a>
 
         <a class="more-card" href="tools.html">
-          <img src="assets/img/jog-hero-tools.jpg" width="2730" height="1536" alt="" loading="lazy" decoding="async">
+          <picture>
+            <source srcset="assets/img/jog-hero-tools-800.webp" type="image/webp">
+            <img src="assets/img/jog-hero-tools.jpg" width="800" height="450" alt="" loading="lazy" decoding="async">
+          </picture>
           <span class="more-card__veil" aria-hidden="true"></span>
           <span class="more-card__body">
             <span class="more-card__en">Tools</span>
@@ -192,7 +200,10 @@
         </a>
 
         <a class="more-card" href="join.html">
-          <img src="assets/img/jog-hero-join.jpg" width="2730" height="1536" alt="" loading="lazy" decoding="async">
+          <picture>
+            <source srcset="assets/img/jog-hero-join-800.webp" type="image/webp">
+            <img src="assets/img/jog-hero-join.jpg" width="800" height="450" alt="" loading="lazy" decoding="async">
+          </picture>
           <span class="more-card__veil" aria-hidden="true"></span>
           <span class="more-card__body">
             <span class="more-card__en">Join</span>
@@ -202,7 +213,10 @@
         </a>
 
         <a class="more-card" href="about.html">
-          <img src="assets/img/jog-hero-about.jpg" width="2730" height="1536" alt="" loading="lazy" decoding="async">
+          <picture>
+            <source srcset="assets/img/jog-hero-about-800.webp" type="image/webp">
+            <img src="assets/img/jog-hero-about.jpg" width="800" height="450" alt="" loading="lazy" decoding="async">
+          </picture>
           <span class="more-card__veil" aria-hidden="true"></span>
           <span class="more-card__body">
             <span class="more-card__en">About</span>
@@ -243,9 +257,13 @@
         <p>在官网发布的作品</p>
       </div>
 
-      <div class="showcase" id="showcase-online" data-limit="3"></div>
+      <div class="showcase" id="showcase-online" data-limit="3">
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+      </div>
 
-      <div class="btn-row" style="margin-top:24px">
+      <div class="btn-row btn-row--mt">
         <a class="btn btn--ghost btn--sm" href="works.html#panel-home">去作品页看这一栏 →</a>
       </div>
     </div>
@@ -260,9 +278,13 @@
         <p>点开可查看介绍与截图</p>
       </div>
 
-      <div class="showcase showcase--lead" id="showcase-grid" data-limit="6"></div>
+      <div class="showcase showcase--lead" id="showcase-grid" data-limit="6">
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+      </div>
 
-      <div class="btn-row" style="margin-top:24px">
+      <div class="btn-row btn-row--mt">
         <a class="btn btn--ghost" href="works.html">查看全部作品 →</a>
       </div>
     </div>
@@ -277,9 +299,12 @@
         <p>还在测试、尚未正式发布的组件，正式发布后会移到代表作品</p>
       </div>
 
-      <div class="showcase" id="showcase-test-home" data-limit="3"></div>
+      <div class="showcase" id="showcase-test-home" data-limit="3">
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+      </div>
 
-      <div class="btn-row" style="margin-top:24px">
+      <div class="btn-row btn-row--mt">
         <a class="btn btn--ghost btn--sm" href="works.html#panel-tests">去作品页看这一栏 →</a>
       </div>
     </div>
@@ -325,7 +350,7 @@
 
       </div>
 
-      <div class="btn-row" style="margin-top:24px">
+      <div class="btn-row btn-row--mt">
         <a class="btn btn--ghost btn--sm" href="tools.html">去工具箱看全部 →</a>
       </div>
     </div>
@@ -336,14 +361,14 @@
     <div class="wrap">
       <div class="invest-band">
         <div>
-          <span class="kicker" style="color:var(--gold-dk)">Submission</span>
-          <h2 style="font-size:22px;margin:8px 0 10px">开放代投业务</h2>
-          <p style="color:var(--text-dim);margin-bottom:16px;max-width:62ch">
+          <span class="kicker kicker--accent">Submission</span>
+          <h2 class="invest-title">开放代投业务</h2>
+          <p class="invest-desc">
             依托我们庞大的粉丝群体与流量优势，你的作品上架资源中心，能够拿到更高曝光，
             接收地图、皮肤、材质、光影、功能玩法组件，可投免费 / 付费作品，
-            <b style="color:var(--text)">转载非原创作品需原作者授权</b>，否则无法代投
+            <b class="text-strong">转载非原创作品需原作者授权</b>，否则无法代投
           </p>
-          <div class="tag-row" style="margin-bottom:20px">
+          <div class="tag-row tag-row--mb">
             <span class="tag tag--gold">地图</span>
             <span class="tag tag--gold">皮肤</span>
             <span class="tag tag--gold">材质</span>
@@ -370,22 +395,22 @@
   <!-- ============ 团队简介摘要 ============ -->
   <section class="section" id="intro">
     <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">About Us</span>
+        <h2>我们是谁</h2>
+      </div>
       <div class="grid grid--2">
         <div>
-          <div class="section-head">
-            <span class="kicker">About Us</span>
-            <h2>我们是谁</h2>
-          </div>
-          <p style="color:var(--text-dim)">
+          <p class="text-dim">
             我们已入驻网易我的世界，并在网易大神等平台注册有官方账号，
             在我的世界中国版总下载量已超过五千万，
-            团队创始人为威廉，主打<b style="color:var(--text)">地图、皮肤</b>等资源类型
+            团队创始人为威廉，主打<b class="text-strong">地图、皮肤</b>等资源类型
           </p>
-          <p style="color:var(--text-dim)">
+          <p class="text-dim">
             我们坚持开放的基本战略，愿意与团队及个人建立合作关系，
             欢迎 MC 圈人士加入对外群学习探讨，携手一同成就梦想
           </p>
-          <div class="tag-row" style="margin-bottom:20px">
+          <div class="tag-row tag-row--mb">
             <span class="tag tag--green">已入驻网易我的世界</span>
             <span class="tag tag--gold">网易大神官方账号</span>
             <span class="tag tag--diamond">MCBE 基岩版</span>
@@ -394,10 +419,10 @@
           <a class="btn btn--ghost btn--sm" href="about.html">查看完整团队介绍 →</a>
         </div>
 
-        <div class="panel" style="border-left:3px solid var(--green);display:flex;flex-direction:column;justify-content:center">
-          <span style="font-size:12px;letter-spacing:.18em;color:var(--green);text-transform:uppercase">团队宗旨</span>
-          <h3 style="font-size:24px;margin:12px 0 16px;line-height:1.4">探索 · 突破 · 创意 · 想象<br><span style="color:var(--green)">有想则创</span></h3>
-          <p style="color:var(--text-dim);margin-bottom:0">
+        <div class="panel intro-motto">
+          <span class="intro-motto__kicker">团队宗旨</span>
+          <h3 class="intro-motto__title">探索 · 突破 · 创意 · 想象<br><span class="intro-motto__accent">有想则创</span></h3>
+          <p class="intro-motto__sub">
             先把想法做出来，再把它做好
           </p>
         </div>
@@ -463,9 +488,12 @@
         <p>资源发布、招募通知与合作信息都会发在公告页</p>
       </div>
 
-      <div class="notice-list" id="notice-list" data-limit="2"></div>
+      <div class="notice-list" id="notice-list" data-limit="2">
+        <div class="skeleton-notice" aria-hidden="true"></div>
+        <div class="skeleton-notice" aria-hidden="true"></div>
+      </div>
 
-      <div class="btn-row" style="margin-top:22px">
+      <div class="btn-row btn-row--mt-sm">
         <a class="btn btn--ghost btn--sm" href="news.html">查看全部公告 →</a>
       </div>
     </div>
@@ -474,13 +502,13 @@
   <!-- ============ 加入 CTA ============ -->
   <section class="section" id="join-cta">
     <div class="wrap">
-      <div class="panel" style="text-align:center;padding:40px 22px">
-        <h2 style="font-size:24px">想一起做点东西？</h2>
-        <p style="color:var(--text-dim);max-width:58ch;margin:0 auto 22px">
+      <div class="panel cta-panel">
+        <h2 class="cta-panel__title">想一起做点东西？</h2>
+        <p class="cta-panel__desc">
           先看看我们在找哪些方向的人，加对外审核群完成初审，通过后再填写一审问卷，
           我们不要求你什么都会，只要求你对自己负责的那一块认真
         </p>
-        <div class="btn-row" style="justify-content:center">
+        <div class="btn-row btn-row--center">
           <a class="btn" href="join.html#panel-form">加入我们</a>
           <a class="btn btn--ghost" href="join.html#panel-contact">先看看联系方式</a>
         </div>
@@ -497,7 +525,7 @@
     <div class="footer-grid">
       <div>
         <h4>创想时代开发组</h4>
-        <p style="margin:0">
+        <p class="footer-desc">
           Innova-Age Development Team<br>
           专注 Minecraft 基岩版（MCBE）资源创作，<br>
           成立于 2016 年 3 月 10 日
@@ -508,25 +536,25 @@
         <h4>站内导航</h4>
         <ul>
           <li><a href="index.html">首页</a></li>
-          <li><a href="about.html">关于我们</a></li>
-          <li><a href="works.html">作品展示</a></li>
-          <li><a href="tools.html">工具箱</a></li>
+          <li><a href="works.html">作品</a></li>
           <li><a href="news.html">公告</a></li>
+          <li><a href="tools.html">工具箱</a></li>
           <li><a href="join.html#panel-form">加入我们</a></li>
+          <li><a href="about.html">关于我们</a></li>
         </ul>
       </div>
 
       <div>
         <h4>联系方式</h4>
         <ul>
-          <li>反馈交流群：<span data-fill="qqFeedback">—</span></li>
-          <li>对外审核群：<span data-fill="qqAudit">—</span></li>
-          <li>开发理事会：<span data-fill="qqCouncil">—</span></li>
-          <li>对外交流群：<span data-fill="qqPublic">—</span></li>
-          <li>我的世界中国版资源中心搜索：<span data-fill="neteaseMc">—</span></li>
-          <li>网易大神：<span data-fill="neteaseHd">—</span></li>
-          <li>哔哩哔哩：<a href="#" data-fill-href="bilibili" target="_blank" rel="noopener" data-fill="bilibiliName">—</a></li>
-          <li>抖音：<span data-fill="douyin">—</span></li>
+          <li>反馈交流群：<span data-fill="qqFeedback">1017068586</span></li>
+          <li>对外审核群：<span data-fill="qqAudit">1045216325</span></li>
+          <li>开发理事会：<span data-fill="qqCouncil">1018260006</span></li>
+          <li>对外交流群：<span data-fill="qqPublic">788233856</span></li>
+          <li>我的世界中国版资源中心搜索：<span data-fill="neteaseMc">创想时代开发组</span></li>
+          <li>网易大神：<span data-fill="neteaseHd">创想时代工作室</span></li>
+          <li>哔哩哔哩：<a href="https://space.bilibili.com/488348167" data-fill-href="bilibili" target="_blank" rel="noopener" data-fill="bilibiliName">创想时代开发组</a></li>
+          <li>抖音：<span data-fill="douyin">创想时代开发组</span></li>
         </ul>
       </div>
     </div>
@@ -545,7 +573,7 @@
 
 <script src="assets/vendor/marked/marked.umd.js"></script>
 <script src="assets/vendor/dompurify/purify.min.js"></script>
-<script src="assets/js/site.js?v=20261345"></script>
-<script src="assets/js/home-starlight.js?v=20261341" defer></script>
+<script src="assets/js/site.js?v=20261348"></script>
+<script src="assets/js/home-starlight.js?v=20261348" defer></script>
 </body>
 </html>

@@ -645,26 +645,16 @@ html[data-theme="dark"] .tag--diamond { color: var(--gold); }
   border-bottom: 1px solid var(--line);
 }
 
-/* 统计格里右下角的小字（比如「2026 年 7 月、8 月」）。
-   字号压到 10.5px，颜色用最浅那一档，只当脚注看。 */
+/* 统计格里副标题下的小字（比如「2026 年 7 月、8 月」），普通文档流避免与副标题重叠 */
 .stat-when {
-  position: absolute;
-  right: 16px;
-  bottom: 14px;
+  display: block;
+  margin-top: 4px;
   font-family: var(--mono);
   font-style: normal;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: .04em;
   color: var(--text-mute);
   white-space: nowrap;
-}
-
-@media (max-width: 700px) {
-  .stat-when {
-    position: static;
-    display: block;
-    margin-top: 4px;
-  }
 }
 
 .stat b {
@@ -885,6 +875,12 @@ html[data-theme="dark"] .tag--diamond { color: var(--gold); }
 .dept-grid--wide {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   align-content: start;
+}
+
+@media (min-width: 900px) {
+  .dept-grid--wide > .dept:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 .dept {
@@ -1169,10 +1165,10 @@ html[data-theme="dark"] .tag--diamond { color: var(--gold); }
   font-family: var(--mono);
   font-size: 11.5px;
   letter-spacing: .05em;
-  color: var(--text-mute);
+  color: var(--text-dim);
 }
 
-.crumb a { color: var(--text-mute); border-bottom-color: transparent; }
+.crumb a { color: var(--text-dim); border-bottom-color: transparent; }
 .crumb a:hover { color: var(--text); border-bottom-color: var(--gold); }
 
 /* 详情页左上角的返回按钮 */
@@ -1601,10 +1597,7 @@ input[type="range"]::-webkit-slider-thumb {
 
 .stat-list > div {
   display: grid;
-  /* 标签列固定 76px 是为了让各行的数值左对齐；
-     但必须用 minmax(0, 76px)，否则窄屏时它拒绝收缩，
-     会把数值列挤到只剩二十几像素 —— 数字就会一个一行。 */
-  grid-template-columns: minmax(0, 76px) minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 12px;
   padding: 9px 13px;
   background: var(--panel);
@@ -1614,11 +1607,13 @@ input[type="range"]::-webkit-slider-thumb {
 .stat-list > div:last-child { border-bottom: 0; }
 
 .stat-list dt {
+  min-width: 76px;
   font-family: var(--mono);
   font-size: 11.5px;
   letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--text-mute);
+  white-space: nowrap;
 }
 
 .stat-list dd {
@@ -1893,7 +1888,7 @@ input[type="range"]::-webkit-slider-thumb {
 .module-grid {
   display: grid;
   gap: 18px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
 }
 
 .module-card {
@@ -2225,6 +2220,7 @@ input[type="range"]::-webkit-slider-thumb {
   border-bottom: 2px solid var(--line);
   max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .tab {
@@ -2289,7 +2285,10 @@ input[type="range"]::-webkit-slider-thumb {
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--text-mute);
+  text-wrap: pretty;
 }
+
+p { text-wrap: pretty; }
 
 .contact-item .info b {
   display: block;
@@ -2569,7 +2568,7 @@ input[type="range"]::-webkit-slider-thumb {
   font-family: var(--mono);
   font-size: 11.5px;
   letter-spacing: .16em;
-  color: var(--text-mute);
+  color: var(--text-dim);
   text-decoration: none;
 }
 
@@ -3142,12 +3141,32 @@ h1 em,
   animation: skeleton-shimmer 1.3s linear infinite;
 }
 
+.skeleton-card,
+.skeleton-notice {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-image: linear-gradient(100deg,
+    var(--bg-2) 34%, var(--line) 50%, var(--bg-2) 66%);
+  background-size: 220% 100%;
+  animation: skeleton-shimmer 1.3s linear infinite;
+}
+
+.skeleton-card {
+  min-height: 280px;
+}
+
+.skeleton-notice {
+  min-height: 92px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .showcase:empty::before,
   #rw-body:empty::before,
   #work-detail:empty::before,
   #rw-facts:empty::before,
-  #work-facts:empty::before { animation: none; }
+  #work-facts:empty::before,
+  .skeleton-card,
+  .skeleton-notice { animation: none; }
 }
 
 /* 图片没加载完时先显示呼吸底色，加载完淡入 */
@@ -3194,8 +3213,10 @@ img.img-loaded {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
   padding: 7px 12px;
   font-size: 13px;
+  white-space: nowrap;
   color: var(--text);
   background: transparent;
   border: 1px solid var(--line);
@@ -4508,9 +4529,14 @@ td code { white-space: nowrap; }
   align-items: center;
   justify-content: space-between;
   padding-top: 22px;
+  padding-right: 72px;
   border-top: 1px solid var(--line);
   font-size: 12.5px;
   color: var(--text-mute);
+}
+
+@media (max-width: 700px) {
+  .footer-bottom { padding-right: 58px; }
 }
 
 /* ============================================================
@@ -4779,6 +4805,10 @@ main { counter-reset: sec; }
   animation: hero-drift 14s cubic-bezier(.25, .1, .25, 1) forwards;
 }
 
+.hero--banner .hero-figure img.is-leaving {
+  transform: scale(1.06);
+}
+
 /* 渐隐遮罩：左侧接近纯色，保证深色文字读得清；右侧露出照片。
    颜色全部由 var(--bg) 混合得出，深浅主题自动跟着变，不另加色值变量。 */
 .hero--banner .hero-veil {
@@ -4807,44 +4837,22 @@ main { counter-reset: sec; }
 /* 正文不跟着照片铺满整幅，给右侧留出画面 */
 .hero-copy { max-width: 660px; }
 
-/* ---------- ⑥ 页面切换动效 ----------
-   进场是一条长缓出的位移 + 轻微模糊；离场只做很短的收缩，不让人等。
-   main 里没有 position:fixed 的元素（灯箱、手机侧栏都在 main 外），
-   所以这里的 transform / filter 不会破坏它们的定位。 */
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-    filter: blur(6px);
+/* ---------- ⑥ 页面切换动效（仅在不支持 View Transition 时回退） ---------- */
+@supports not (view-transition-name: none) {
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
 
-@keyframes page-out {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
+  main {
+    animation: page-in .34s cubic-bezier(.16, 1, .3, 1) both;
   }
-  to {
-    opacity: 0;
-    transform: translateY(-10px);
-    filter: blur(4px);
-  }
-}
-
-main {
-  animation: page-in .58s cubic-bezier(.16, 1, .3, 1) both;
-}
-
-/* 离场直接换成另一条动画：进场那条带 fill: both 会一直持有 opacity:1，
-   用 transition 改不动它，只有替换 animation 才生效。 */
-body.is-leaving main {
-  animation: page-out .2s ease forwards;
 }
 
 /* ---------- ⑦ 交互动效：按钮与卡片的平滑反馈 ----------
@@ -5213,8 +5221,9 @@ body.is-leaving main {
 
 /* 首页 hero 上的小徽章 */
 .hero--banner .hero-badge {
-  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
   border-color: color-mix(in srgb, var(--line-2) 70%, transparent);
+  color: var(--text-dim);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
 }
@@ -5308,28 +5317,9 @@ body.is-leaving main {
 
 .work:hover .work-media::before { opacity: 1; }
 
-/* 页面切走：一层玻璃渐变遮罩，盖住整屏再跳转 */
-body.is-leaving::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  pointer-events: none;
-  background: color-mix(in srgb, var(--bg) 34%, transparent);
-  -webkit-backdrop-filter: blur(10px) saturate(120%);
-  backdrop-filter: blur(10px) saturate(120%);
-  animation: veil-in .2s ease forwards;
-}
-
-@keyframes veil-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .nav a:hover { background: transparent; }
   .work-media::before { display: none; }
-  body.is-leaving::after { display: none; }
 }
 
 /* 作品列表为空时的提示 */
@@ -5426,12 +5416,47 @@ body.is-leaving::after {
   .hero-copy { max-width: none; }
 }
 
+@media (max-width: 560px) {
+  .hero--banner .hero-figure {
+    height: clamp(260px, 46vh, 360px);
+  }
+
+  .hero--banner .hero-veil {
+    height: clamp(280px, 49vh, 380px);
+    background: linear-gradient(to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--bg) 28%, transparent) 34%,
+      color-mix(in srgb, var(--bg) 82%, transparent) 72%,
+      var(--bg) 100%);
+  }
+
+  .hero--banner .wrap {
+    padding-top: 124px;
+    padding-bottom: 28px;
+  }
+
+  .hero-copy .btn-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hero-copy .btn-row .btn {
+    padding: 10px 16px;
+    font-size: 13.5px;
+  }
+}
+
 /* ---------- ⑬ 子页面整幅头图 ----------
    和首页同一套：背景图 + 渐隐遮罩 + 内容压在图上。
    这里只覆盖高度与内边距，图与遮罩的样式复用 .hero--banner。 */
 /* 作品详情页的顶图比子页面矮一点：下面还要放完整封面 */
 .hero--page.hero--banner.hero--work {
   min-height: min(62vh, 580px);
+}
+
+.hero--page.hero--banner.hero--work.hero--work-blur .hero-figure img {
+  filter: blur(16px) brightness(.68);
+  transform: scale(1.08);
 }
 
 .hero--page.hero--banner {
@@ -5943,6 +5968,44 @@ body.is-leaving::after {
   }
 }
 
+/* 中等桌面宽度（801–1360px）：收起英文副标、搜索文字和加入按钮，防止页眉折行或横向溢出 */
+@media (max-width: 1360px) and (min-width: 801px) {
+  .site-header .bar {
+    gap: 10px;
+    padding: 0 18px;
+  }
+
+  .nav a {
+    padding: 9px 10px 9px 16px;
+  }
+
+  .nav a small {
+    display: none;
+  }
+
+  .search-open {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .search-open__label {
+    display: none;
+  }
+
+  .site-header .header-cta {
+    display: none;
+  }
+}
+
+@media (max-width: 1020px) and (min-width: 801px) {
+  .brand-sep,
+  .brand-sub {
+    display: none;
+  }
+}
+
 .brand { gap: 10px; }
 
 .brand-name {
@@ -6277,70 +6340,6 @@ main.overlap-hero {
 .theme-toggle:focus-visible {
   outline: 2px solid var(--gold-dk);
   outline-offset: 2px;
-}
-
-/* --- 2. 跟随滚动：元素进入视口时淡入上移 ---
-   animation-timeline: view() 让动画进度直接绑在滚动位置上，
-   滚多少、动多少，不需要监听 scroll。 */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .section-head,
-    .work,
-    .notice,
-    .officer,
-    .more-card {
-      animation: rise-in linear both;
-      animation-timeline: view();
-      /* 只在"进入视口"这段里动：
-         已经露出来的元素进度即到头，不会一进页面就半透明；
-         比视口还高的容器不参与，免得永远到不了终点。 */
-      animation-range: entry 0% entry 55%;
-    }
-  }
-}
-
-/* 关键：这里只用 translate 属性，不碰 transform。
-   否则 animation-fill-mode: both 会把最终帧的 transform 一直盖在元素上，
-   悬停时写的 transform: translateY(-4px) 就永远不生效 —— 卡片会「只变阴影不抬起来」。 */
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    translate: 0 22px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
-/* --- 3. 跨页过渡 ---
-   同一站点内的页面跳转，浏览器把旧页面快照淡出、新页面淡入，
-   不再是"白闪一下"。只有站内的多页跳转会用到，外站链接不受影响。 */
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: .34s;
-  animation-timing-function: cubic-bezier(.16, 1, .3, 1);
-}
-
-/* 关掉动效的用户不应该看到跨页淡入淡出 */
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-
-  .section-head,
-  .work,
-  .notice,
-  .officer,
-  .more-card {
-    animation: none !important;
-  }
 }
 
 /* 作品正文里的条目列表（特性、配置这类） */
@@ -7188,24 +7187,20 @@ p, li,
   transform-origin: left center;
 }
 
-@supports (animation-timeline: view()) {
-  .section-head::after {
-    transform: scaleX(0);
-    animation: sec-rule-in linear both;
-    animation-timeline: view();
-    animation-range: entry 12% cover 32%;
-  }
+.section-head[data-reveal]::after {
+  transform: scaleX(0);
+  transition: transform .52s var(--ease-out, cubic-bezier(.16, 1, .3, 1)) .1s;
+}
 
-  @keyframes sec-rule-in {
-    from { transform: scaleX(0); }
-    to   { transform: scaleX(1); }
-  }
+.section-head[data-reveal].is-in::after {
+  transform: scaleX(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .section-head::after {
+  .section-head::after,
+  .section-head[data-reveal]::after {
     transform: none;
-    animation: none;
+    transition: none;
   }
 }
 
@@ -7609,6 +7604,10 @@ button:focus-visible,
   font-weight: 800;
   letter-spacing: .04em;
   line-height: 1;
+}
+
+.section-head[data-sec-num]::before {
+  content: attr(data-sec-num);
 }
 
 /* 数字块右侧那截浅蓝带（标题与 kicker 共用，看起来连成一条） */
@@ -8632,15 +8631,15 @@ button:focus-visible,
 }
 
 .tabs--boxed .tab {
-  flex: 1 1 0;
+  flex: 1 1 auto;
   min-width: 0;
   height: 76px;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 12px;
+  gap: 10px;
   margin: 0;
-  padding: 0 22px;
+  padding: 0 20px;
   text-align: left;
   border: 0;
   border-left: 1px solid var(--line);
@@ -8651,10 +8650,17 @@ button:focus-visible,
   font-weight: 700;
   opacity: 1;
   transform: none;
+  overflow: hidden;
   transition:
     flex-grow .34s var(--ease-out, cubic-bezier(.16, 1, .3, 1)),
     color .25s ease,
     font-size .28s var(--ease-out, cubic-bezier(.16, 1, .3, 1));
+}
+
+.tabs--boxed .tab .tab-badge,
+.tabs--boxed .tab .tab-jump {
+  margin-left: 0;
+  flex-shrink: 0;
 }
 
 .tabs--boxed .tab:first-child { border-left: 0; }
@@ -9618,10 +9624,10 @@ a.pack-link::after {
 @view-transition { navigation: auto; }
 
 ::view-transition-old(root) {
-  animation: vt-page-out .18s ease both;
+  animation: vt-page-out .15s ease both;
 }
 ::view-transition-new(root) {
-  animation: vt-page-in .34s var(--ease-out, cubic-bezier(.16, 1, .3, 1)) both;
+  animation: vt-page-in .3s var(--ease-out, cubic-bezier(.16, 1, .3, 1)) both;
 }
 
 @keyframes vt-page-out { to { opacity: 0; } }
@@ -9843,6 +9849,48 @@ body:is([data-page="home"], [data-page="works"], [data-page="tools"])
   body[data-page="works"] .tabs--boxed .tab { min-height: 44px; }
 }
 
+/* join 页各 Tab 内双栏：顶对齐，较短一侧随滚粘滞 */
+body[data-page="join"] .tab-panel > .grid--2 {
+  align-items: start;
+}
+
+@media (min-width: 780px) {
+  body[data-page="join"] .tab-panel > .grid--2 > * {
+    position: sticky;
+    top: 82px;
+  }
+}
+
+/* 首页语义化样式（替代原行内 style） */
+.btn-row--mt { margin-top: 24px; }
+.btn-row--mt-sm { margin-top: 22px; }
+.btn-row--center { justify-content: center; }
+.tag-row--mb { margin-bottom: 20px; }
+.kicker--accent { color: var(--gold-dk); }
+.text-dim { color: var(--text-dim); }
+.text-strong { color: var(--text); }
+.invest-title { font-size: 22px; margin: 8px 0 10px; }
+.invest-desc { color: var(--text-dim); margin-bottom: 16px; max-width: 62ch; }
+.intro-motto {
+  border-left: 3px solid var(--green);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.intro-motto__kicker {
+  font-size: 12px;
+  letter-spacing: .18em;
+  color: var(--green);
+  text-transform: uppercase;
+}
+.intro-motto__title { font-size: 24px; margin: 12px 0 16px; line-height: 1.4; }
+.intro-motto__accent { color: var(--green); }
+.intro-motto__sub { color: var(--text-dim); margin-bottom: 0; }
+.cta-panel { text-align: center; padding: 40px 22px; }
+.cta-panel__title { font-size: 24px; }
+.cta-panel__desc { color: var(--text-dim); max-width: 58ch; margin: 0 auto 22px; }
+.footer-desc { margin: 0; }
+
 /* 首页页脚点阵 */
 .home-starlight {
   position: relative;
@@ -9900,7 +9948,7 @@ body:is([data-page="home"], [data-page="works"], [data-page="tools"])
 }
 
 @keyframes starlight-breathe {
-  0%, 100% { opacity: .24; }
+  0%, 100% { opacity: .6; }
   50% { opacity: 1; }
 }
 
