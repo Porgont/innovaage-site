@@ -142,7 +142,7 @@ content:
     path: content/works.json
     fields:
       - name: works
-        label: 作品列表（拖左边把手调顺序，越靠上越靠前）
+        label: 作品列表（拖动排序，首页展示前 6 件）
         type: object
         list:
           collapsible:
@@ -321,7 +321,7 @@ content:
                   没有就整栏留空。
 
   # ================= 专题页 =================
-  # work-rich.html 的正文。排版固定，作者只改文字与图片。
+  # 列表顺序影响首页和作品页。独立专题只在这里占用排序位置。
   # 字段刻意做成「平的」：没有任何嵌套列表，输入框都能直接打字。
   - name: topics
     label: 专题页
@@ -329,7 +329,10 @@ content:
     path: content/topic-pages.json
     fields:
       - name: pages
-        label: 专题页列表（点名字展开填内容）
+        label: 专题页列表（拖动排序，首页展示前 3 项）
+        description: |
+          拖动条目后保存，作品页按同一顺序显示全部专题。
+          「梦海旅者」和「创想之都」使用独立页面，保留标识和名称即可，在这里可以调整它们的位置。
         type: object
         list:
           collapsible:
@@ -340,7 +343,7 @@ content:
             label: 标识（和旧链接对应，别改）
             type: string
             required: true
-            description: work-rich.html?id=你的标识。已上线的不要改，改了旧链接会失效。
+            description: 普通专题使用 work-rich.html?id=你的标识。mengsea 和 city 分别指向独立页面，已上线的标识不要修改。
           - name: name
             label: 作品名（页面大标题）
             type: string

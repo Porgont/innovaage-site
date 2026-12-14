@@ -30,7 +30,7 @@
   /* 文字：黑 → 灰 → 淡 */
   --text:      #14161a;
   --text-dim:  #5b616b;
-  --text-mute: #8b919b;
+  --text-mute: #606b7b;
   --body-ink:  #2b3038;   /* 正文：深灰，比 --text-dim 清楚 */
 
   /* 强调色：终末地是黑 + 黄 */
@@ -100,7 +100,7 @@
   --btn-ghost-bg:     #ffffff;
   --btn-ghost-fg:     #1a1c20;
   --btn-ghost-border: #1a1c20;
-  --btn-gold-bg:     #2f6bff;
+  --btn-gold-bg:     #285fe6;
   --btn-gold-fg:     #ffffff;
   --btn-gold-border: #2f6bff;
 
@@ -139,7 +139,7 @@
 
     --text:      #eef1f5;
     --text-dim:  #a8b0bb;
-    --text-mute: #767e89;
+    --text-mute: #929ca9;
     --body-ink:  #c9cfd8;
 
     --ink:       #f0f2f5;
@@ -221,7 +221,7 @@ html[data-theme="light"] {
   --line-strong: #1a1c20;
   --text:      #14161a;
   --text-dim:  #5b616b;
-  --text-mute: #8b919b;
+  --text-mute: #606b7b;
   --body-ink:  #2b3038;   /* 正文：深灰，比 --text-dim 清楚 */
   --ink:       #1a1c20;
   --ink-fg:    #ffffff;
@@ -261,7 +261,7 @@ html[data-theme="light"] {
   --btn-ghost-bg:     #ffffff;
   --btn-ghost-fg:     #1a1c20;
   --btn-ghost-border: #1a1c20;
-  --btn-gold-bg:     #2f6bff;
+  --btn-gold-bg:     #285fe6;
   --btn-gold-fg:     #ffffff;
   --btn-gold-border: #2f6bff;
   --input-bg:     #ffffff;
@@ -287,7 +287,7 @@ html[data-theme="dark"] {
   --line-strong: #f0f2f5;
   --text:      #eef1f5;
   --text-dim:  #a8b0bb;
-  --text-mute: #767e89;
+  --text-mute: #929ca9;
   --body-ink:  #c9cfd8;
   --ink:       #f0f2f5;
   --ink-fg:    #0e1013;

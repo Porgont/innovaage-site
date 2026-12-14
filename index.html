@@ -34,10 +34,11 @@
   } catch (e) {}
 })();
 </script>
+<link rel="preload" href="assets/img/shader-1.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261354">
-<link rel="stylesheet" href="assets/css/theme.css?v=20261354">
-<link rel="stylesheet" href="assets/css/style.css?v=20261354">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261356">
+<link rel="stylesheet" href="assets/css/theme.css?v=20261356">
+<link rel="stylesheet" href="assets/css/style.css?v=20261356">
   <link rel="alternate" type="application/rss+xml" title="创想时代开发组 · 公告" href="feed.xml">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"创想时代开发组","alternateName":"Innova-Age Development Team","url":"https://innovaage.cn/","logo":"https://innovaage.cn/assets/img/logo-mark.png","foundingDate":"2016-03-10","description":"专注 Minecraft 基岩版（MCBE）的资源创作团队，作品类型覆盖地图、皮肤、光影、材质与 Addon。","sameAs":["https://space.bilibili.com/488348167"]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"创想时代开发组 · 官网","url":"https://innovaage.cn/","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"创想时代开发组"}}</script>
@@ -110,125 +111,67 @@
 
 <main id="main">
 
-  <!-- ============ Hero：整幅大图 + 覆盖文字 ============ -->
-  <section class="hero hero--banner">
-    <!-- 背景大图：路径在 assets/js/site.js?v=20261354 的 heroImage，留空则整块自动隐藏 -->
+  <!-- ============ 首页主视觉，封面读取 HERO_SLIDES ============ -->
+  <section class="hero hero--banner studio-hero" aria-labelledby="home-title">
     <div class="hero-figure" id="hero-figure" aria-hidden="true"></div>
     <div class="hero-veil" aria-hidden="true"></div>
-
     <div class="wrap">
-      <p class="hero-badge"><span class="dot" aria-hidden="true"></span> 长期招募中 · 地图 / 皮肤 / 材质 / 光影 / Addon / 美术 / 视频</p>
-
-      <!-- 超大英文展示字：占满整幅宽度，纯装饰，中文标题才是真正的 h1 -->
-      <p class="hero-display" aria-hidden="true">
-        <span>INNOVA-AGE</span>
-        <span class="hd-out">DEVELOPMENT TEAM</span>
-      </p>
-
-      <div class="hero-copy">
-        <h1 class="hero-title">探索、突破、创意、想象，<br>用方块搭出<em>创想</em></h1>
-
-        <p class="lead">
-          创想时代开发组是一家致力于 Minecraft 基岩版（MCBE）的资源创作团队，
-          英译为 Innova-Age Development Team，初次构想于 2015 年末，正式成立于 2016 年 3 月 10 日，
-          团队坚持高质量低价及免费资源的制作，力创最优秀的 BE 资源团队
-        </p>
-
-        <div class="btn-row">
-          <a class="btn" href="works.html">看我们的作品</a>
-          <a class="btn btn--ghost" href="join.html#panel-invest">代投投稿</a>
-          <a class="btn btn--ghost" href="join.html#panel-form">加入我们</a>
+      <div class="studio-copy">
+        <p class="studio-sign" lang="en">Innova-Age Development Team</p>
+        <h1 id="home-title"><span>探索、突破、创意、想象</span>用方块搭出<em>创想</em></h1>
+        <p class="studio-lead">为 Minecraft 基岩版创作地图、皮肤、光影与材质。</p>
+        <div class="studio-actions">
+          <a class="btn" href="works.html#panel-works">看我们的作品 <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="btn btn--ghost" href="join.html#panel-form">加入我们 <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
         </div>
       </div>
-
-      <div class="hero-stats">
-        <div class="stat"><b>2016</b><span>3 月 10 日正式成立</span></div>
-        <div class="stat"><b data-count>5000 万+</b><span>中国版总下载量</span></div>
-        <div class="stat"><b>近 10 年</b><span>持续创作</span></div>
-        <div class="stat"><b data-count>80+</b><span>当前成员数</span></div>
-        <div class="stat"><b>TOP 20</b><span>开发者贡献值排名</span><em class="stat-when">2026 年 7 月、8 月</em></div>
+      <div class="studio-foot">
+        <div class="hero-stats">
+          <div class="stat"><b>2016</b><span>团队成立</span></div>
+          <div class="stat"><b data-count>5000 万+</b><span>中国版总下载量</span></div>
+          <div class="stat"><b data-count>80+</b><span>团队成员</span></div>
+        </div>
+        <div class="scene-picker" role="group" aria-label="首页作品轮播" hidden>
+          <div class="scene-info"><span class="scene-caption"></span><span class="scene-count"></span></div>
+          <div class="scene-buttons">
+            <button type="button" data-scene="prev" aria-label="上一张"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+            <button type="button" data-scene="play" aria-label="暂停轮播"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="scene-pause" d="M7 5v10m6-10v10"/><path class="scene-play" d="m7 4 9 6-9 6z"/></svg></button>
+            <button type="button" data-scene="next" aria-label="下一张"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg></button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 其他页面：五个子页面的入口 ============ -->
-  <section class="section section--tight" id="more">
+  <!-- ============ 系列作品专题页：在官网发布的作品（对应作品页默认那一栏）============ -->
+  <section class="section section--tight" id="online">
     <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">More</span>
-        <h2>其他页面</h2>
+      <div class="featured-head">
+        <h2>系列作品专题页</h2>
+        <a class="work-link" href="works.html#panel-home">全部专题 <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg></a>
+      </div>
+      <div class="showcase" id="showcase-online" data-limit="3">
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
       </div>
 
-      <div class="more-grid">
-        <a class="more-card" href="works.html">
-          <picture>
-            <source srcset="assets/img/jog-hero-works-800.webp" type="image/webp">
-            <img src="assets/img/jog-hero-works.jpg" width="800" height="450" alt="" loading="lazy" decoding="async">
-          </picture>
-          <span class="more-card__veil" aria-hidden="true"></span>
-          <span class="more-card__body">
-            <span class="more-card__en">Works</span>
-            <span class="more-card__t">作品</span>
-            <span class="more-card__go">更多 →</span>
-          </span>
-        </a>
 
-        <a class="more-card" href="news.html">
-          <picture>
-            <source srcset="assets/img/jog-hero-news-800.webp" type="image/webp">
-            <img src="assets/img/jog-hero-news.jpg" width="800" height="450" alt="" loading="lazy" decoding="async">
-          </picture>
-          <span class="more-card__veil" aria-hidden="true"></span>
-          <span class="more-card__body">
-            <span class="more-card__en">News</span>
-            <span class="more-card__t">公告</span>
-            <span class="more-card__go">更多 →</span>
-          </span>
-        </a>
+    </div>
+  </section>
 
-        <a class="more-card" href="tools.html">
-          <picture>
-            <source srcset="assets/img/jog-hero-tools-800.webp" type="image/webp">
-            <img src="assets/img/jog-hero-tools.jpg" width="800" height="450" alt="" loading="lazy" decoding="async">
-          </picture>
-          <span class="more-card__veil" aria-hidden="true"></span>
-          <span class="more-card__body">
-            <span class="more-card__en">Tools</span>
-            <span class="more-card__t">工具箱</span>
-            <span class="more-card__go">更多 →</span>
-          </span>
-        </a>
-
-        <a class="more-card" href="join.html">
-          <picture>
-            <source srcset="assets/img/jog-hero-join-800.webp" type="image/webp">
-            <img src="assets/img/jog-hero-join.jpg" width="800" height="450" alt="" loading="lazy" decoding="async">
-          </picture>
-          <span class="more-card__veil" aria-hidden="true"></span>
-          <span class="more-card__body">
-            <span class="more-card__en">Join</span>
-            <span class="more-card__t">加入我们</span>
-            <span class="more-card__go">更多 →</span>
-          </span>
-        </a>
-
-        <a class="more-card" href="about.html">
-          <picture>
-            <source srcset="assets/img/jog-hero-about-800.webp" type="image/webp">
-            <img src="assets/img/jog-hero-about.jpg" width="800" height="450" alt="" loading="lazy" decoding="async">
-          </picture>
-          <span class="more-card__veil" aria-hidden="true"></span>
-          <span class="more-card__body">
-            <span class="more-card__en">About</span>
-            <span class="more-card__t">关于我们</span>
-            <span class="more-card__go">更多 →</span>
-          </span>
-        </a>
+  <!-- ============ 代表作品 ============ -->
+  <section class="section" id="showcase" aria-labelledby="featured-title">
+    <div class="wrap">
+      <div class="featured-head">
+        <h2 id="featured-title">代表作品</h2>
+        <a class="work-link" href="works.html#panel-works">查看全部作品 <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg></a>
       </div>
-
-      <p class="more-extra">
-        <a href="cat.html">赛博撸猫 →</a>
-      </p>
+      <div class="showcase showcase--lead" id="showcase-grid" data-limit="6">
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+      </div>
     </div>
   </section>
 
@@ -241,52 +184,10 @@
         <span class="topic-band__body">
           <span class="topic-band__kicker">专题页 · Topic</span>
           <span class="topic-band__title">创想之都</span>
-          <span class="topic-band__desc">由创想时代开发组苏打与柑柠发起的一个建设 MC 城市地图的大型项目，正式开始建设于 2022 年 8 月，</span>
+          <span class="topic-band__desc">苏打与柑柠发起的 Minecraft 城市地图项目，2022 年 8 月开建。</span>
           <span class="topic-band__go">进入专题页 →</span>
         </span>
       </a>
-    </div>
-  </section>
-
-  <!-- ============ 系列作品专题页：在官网发布的作品（对应作品页默认那一栏）============ -->
-  <section class="section section--tight" id="online">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">On Site</span>
-        <h2>系列作品专题页</h2>
-        <p>在官网发布的作品</p>
-      </div>
-
-      <div class="showcase" id="showcase-online" data-limit="3">
-        <div class="skeleton-card" aria-hidden="true"></div>
-        <div class="skeleton-card" aria-hidden="true"></div>
-        <div class="skeleton-card" aria-hidden="true"></div>
-      </div>
-
-      <div class="btn-row btn-row--mt">
-        <a class="btn btn--ghost btn--sm" href="works.html#panel-home">去作品页看这一栏 →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 代表作品（首页最亮的位置）============ -->
-  <section class="section" id="showcase">
-    <div class="wrap">
-      <div class="section-head section-head--hero">
-        <span class="kicker">Showcase</span>
-        <h2>代表作品</h2>
-        <p>点开可查看介绍与截图</p>
-      </div>
-
-      <div class="showcase showcase--lead" id="showcase-grid" data-limit="6">
-        <div class="skeleton-card" aria-hidden="true"></div>
-        <div class="skeleton-card" aria-hidden="true"></div>
-        <div class="skeleton-card" aria-hidden="true"></div>
-      </div>
-
-      <div class="btn-row btn-row--mt">
-        <a class="btn btn--ghost" href="works.html">查看全部作品 →</a>
-      </div>
     </div>
   </section>
 
@@ -321,30 +222,30 @@
       <div class="module-grid">
 
         <a class="module-card module-card--img" href="tools-image.html">
-          <span class="module-tag">Tool 01</span>
+          <span class="module-symbol" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 17l5-5 4 4 4-5 5 6M9 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg></span>
           <b class="module-name">图片处理</b>
-          <span class="module-desc">把图片压到指定分辨率以内，等比缩放，只缩小不放大，默认上限 1000 × 4000，</span>
+          <span class="module-desc">设置宽高上限，等比缩小图片。</span>
           <span class="module-go">打开工具 →</span>
         </a>
 
         <a class="module-card module-card--video" href="tools-video.html">
-          <span class="module-tag">Tool 02</span>
+          <span class="module-symbol" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M4 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm12 5 6-4v12l-6-4"/></svg></span>
           <b class="module-name">视频处理</b>
-          <span class="module-desc">读取视频的时长、分辨率与编码，按投稿规范转换，也可自定义比例、分辨率与编码，</span>
+          <span class="module-desc">查看视频参数，按投稿规范或自定义设置转码。</span>
           <span class="module-go">打开工具 →</span>
         </a>
 
         <a class="module-card module-card--convert" href="tools-convert.html">
-          <span class="module-tag">Tool 03</span>
+          <span class="module-symbol" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M4 8h16l-5-5m5 13H4l5 5"/></svg></span>
           <b class="module-name">格式转换</b>
-          <span class="module-desc">从视频或音频里抽出音轨转成 WAV，JSON 与 CSV 互转，文本 Base64 编解码，</span>
+          <span class="module-desc">提取 WAV 音轨、互转 JSON 和 CSV，或编解码 Base64。</span>
           <span class="module-go">打开工具 →</span>
         </a>
 
         <a class="module-card module-card--ext" href="tools-mcbe.html">
-          <span class="module-tag">Tool 04 · 组员作品</span>
+          <span class="module-symbol" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 7v10l9 5 9-5V7M12 12v10M7.5 4.5l9 5"/></svg></span><span class="module-by">安卓应用 · 小白</span>
           <b class="module-name">MCBE 打包器</b>
-          <span class="module-desc">安卓应用，专为 Minecraft 基岩版（Bedrock Edition）及网易版（NetEase）设计的综合性资源包（材质包）与模型打包工具，作者：小白，</span>
+          <span class="module-desc">为基岩版和网易版打包材质与模型资源。</span>
           <span class="module-go">了解与下载 →</span>
         </a>
 
@@ -401,6 +302,7 @@
       </div>
       <div class="grid grid--2">
         <div>
+          <p class="text-dim">创想时代开发组是一家致力于 Minecraft 基岩版（MCBE）的资源创作团队，英译为 Innova-Age Development Team，初次构想于 2015 年末，正式成立于 2016 年 3 月 10 日，团队坚持高质量低价及免费资源的制作，力创最优秀的 BE 资源团队。</p>
           <p class="text-dim">
             我们已入驻网易我的世界，并在网易大神等平台注册有官方账号，
             在我的世界中国版总下载量已超过五千万，
@@ -410,6 +312,7 @@
             我们坚持开放的基本战略，愿意与团队及个人建立合作关系，
             欢迎 MC 圈人士加入对外群学习探讨，携手一同成就梦想
           </p>
+          <p class="text-dim">2026 年 7 月、8 月，我们的开发者贡献值排名进入前 20。</p>
           <div class="tag-row tag-row--mb">
             <span class="tag tag--green">已入驻网易我的世界</span>
             <span class="tag tag--gold">网易大神官方账号</span>
@@ -499,14 +402,94 @@
     </div>
   </section>
 
+  <!-- ============ 其他页面：五个子页面的入口 ============ -->
+  <section class="section section--tight" id="more">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">More</span>
+        <h2>其他页面</h2>
+      </div>
+
+      <div class="more-grid">
+        <a class="more-card" href="works.html">
+          <picture>
+            <source srcset="assets/img/jog-hero-works-800.webp" type="image/webp">
+            <img src="assets/img/jog-hero-works.jpg" width="800" height="450" alt="" loading="lazy" decoding="async">
+          </picture>
+          <span class="more-card__veil" aria-hidden="true"></span>
+          <span class="more-card__body">
+            <span class="more-card__en">Works</span>
+            <span class="more-card__t">作品</span>
+            <span class="more-card__go">更多 →</span>
+          </span>
+        </a>
+
+        <a class="more-card" href="news.html">
+          <picture>
+            <source srcset="assets/img/jog-hero-news-800.webp" type="image/webp">
+            <img src="assets/img/jog-hero-news.jpg" width="800" height="450" alt="" loading="lazy" decoding="async">
+          </picture>
+          <span class="more-card__veil" aria-hidden="true"></span>
+          <span class="more-card__body">
+            <span class="more-card__en">News</span>
+            <span class="more-card__t">公告</span>
+            <span class="more-card__go">更多 →</span>
+          </span>
+        </a>
+
+        <a class="more-card" href="tools.html">
+          <picture>
+            <source srcset="assets/img/jog-hero-tools-800.webp" type="image/webp">
+            <img src="assets/img/jog-hero-tools.jpg" width="800" height="450" alt="" loading="lazy" decoding="async">
+          </picture>
+          <span class="more-card__veil" aria-hidden="true"></span>
+          <span class="more-card__body">
+            <span class="more-card__en">Tools</span>
+            <span class="more-card__t">工具箱</span>
+            <span class="more-card__go">更多 →</span>
+          </span>
+        </a>
+
+        <a class="more-card" href="join.html">
+          <picture>
+            <source srcset="assets/img/jog-hero-join-800.webp" type="image/webp">
+            <img src="assets/img/jog-hero-join.jpg" width="800" height="450" alt="" loading="lazy" decoding="async">
+          </picture>
+          <span class="more-card__veil" aria-hidden="true"></span>
+          <span class="more-card__body">
+            <span class="more-card__en">Join</span>
+            <span class="more-card__t">加入我们</span>
+            <span class="more-card__go">更多 →</span>
+          </span>
+        </a>
+
+        <a class="more-card" href="about.html">
+          <picture>
+            <source srcset="assets/img/jog-hero-about-800.webp" type="image/webp">
+            <img src="assets/img/jog-hero-about.jpg" width="800" height="450" alt="" loading="lazy" decoding="async">
+          </picture>
+          <span class="more-card__veil" aria-hidden="true"></span>
+          <span class="more-card__body">
+            <span class="more-card__en">About</span>
+            <span class="more-card__t">关于我们</span>
+            <span class="more-card__go">更多 →</span>
+          </span>
+        </a>
+      </div>
+
+      <p class="more-extra">
+        <a href="cat.html">赛博撸猫 →</a>
+      </p>
+    </div>
+  </section>
+
   <!-- ============ 加入 CTA ============ -->
   <section class="section" id="join-cta">
     <div class="wrap">
       <div class="panel cta-panel">
         <h2 class="cta-panel__title">想一起做点东西？</h2>
         <p class="cta-panel__desc">
-          先看看我们在找哪些方向的人，加对外审核群完成初审，通过后再填写一审问卷，
-          我们不要求你什么都会，只要求你对自己负责的那一块认真
+          长期招募地图、皮肤、材质、光影、Addon、美术和视频创作者。<br>先加对外审核群，通过初审后再填写一审问卷。
         </p>
         <div class="btn-row btn-row--center">
           <a class="btn" href="join.html#panel-form">加入我们</a>
@@ -573,7 +556,7 @@
 
 <script src="assets/vendor/marked/marked.umd.js"></script>
 <script src="assets/vendor/dompurify/purify.min.js"></script>
-<script src="assets/js/site.js?v=20261354"></script>
+<script src="assets/js/site.js?v=20261356"></script>
 <script src="assets/js/home-starlight.js?v=20261348" defer></script>
 </body>
 </html>

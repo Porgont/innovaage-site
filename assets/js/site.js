@@ -74,17 +74,17 @@
      首屏整幅铺满时，图会被拉到 2000px 上下，
      992 宽那种小截图拉两倍就发虚，所以这里单独列一份。 */
   var HERO_SLIDES = [
-    { img: 'assets/img/shader-2.jpg', alt: 'LogSA 晴天：樱花树冠与草地花簇' },
-    { img: 'assets/img/shader-1.jpg', alt: 'LogSA 晴天：雪山与松林的光影过渡' },
-    { img: 'assets/img/shader-3.jpg', alt: 'LogSA 水面：峡谷水道的镜面反射' },
-    { img: 'assets/img/fangzhen-shot-1.jpg', alt: '仿真工艺：室内场景，木地板与原木家具' },
-    { img: 'assets/img/fangzhen-shot-3.jpg', alt: '仿真工艺：草方块地形的表面细节' },
-    { img: 'assets/img/hero-works.jpg', alt: '雪原与松林俯瞰' }
+    { img: 'assets/img/shader-1.jpg', alt: 'LogSA 晴天：雪山与松林的光影过渡', caption: 'LogSA · 雪山松林' },
+    { img: 'assets/img/shader-2.jpg', alt: 'LogSA 晴天：樱花树冠与草地花簇', caption: 'LogSA · 樱花林地' },
+    { img: 'assets/img/shader-3.jpg', alt: 'LogSA 水面：峡谷水道的镜面反射', caption: 'LogSA · 峡谷水面' },
+    { img: 'assets/img/fangzhen-shot-1.jpg', alt: '仿真工艺：室内场景，木地板与原木家具', caption: '仿真工艺 · 室内' },
+    { img: 'assets/img/fangzhen-shot-3.jpg', alt: '仿真工艺：草方块地形的表面细节', caption: '仿真工艺 · 草地' },
+    { img: 'assets/img/hero-works.jpg', alt: '雪原与松林俯瞰', caption: '雪原与松林' }
   ];
 
   /* 代表作品卡片数据不写在代码里：放在 content/works.json，
      用 Pages CMS 就能以表单形式增删改（字段见 .pages.yml）。
-     专题页（SHOWCASE_HOME）与测试中作品（SHOWCASE_TEST）仍然写在下面，
+     专题列表读取 content/topic-pages.json，测试组件仍在 SHOWCASE_TEST。
      它们各有各的排版，不做模板化。 */
   var SHOWCASE = [];
 
@@ -94,12 +94,10 @@
 
   /* 系列作品专题页（work-rich.html）的内容。
      排版由代码固定，作者在网页后台只改文字与图片。 */
-  var TOPIC_PAGES = {};
-  var TOPIC_WORK = {};
+  var TOPIC_WORK = Object.create(null);
 
-  /* 系列作品专题页 —— 在官网上发布的作品，字段与 SHOWCASE 相同。
-     作品页默认打开的就是这一栏。 */
-  var SHOWCASE_HOME = [
+  /* 现有专题的卡片信息，数据文件无法加载时也作为备用列表。 */
+  var DEFAULT_TOPIC_CARDS = [
     {
       id: 'mengsea',
       href: 'mengsea.html',
@@ -144,7 +142,41 @@
       plat: 'BE/JE',
       desc: '由创想时代开发组苏打与柑柠发起的一个建设 MC 城市地图的<span class="mark">大型项目</span>，正式开始建设于 2022 年 8 月'
     }
-    ];
+  ];
+
+  // 排序唯一来源是后台「专题页」列表，首页截取前几项，作品页读取完整列表。
+  // 保留已有卡片特有的简介和平台说明。两个独立站点只占一个排序位置。
+  var SHOWCASE_HOME = DEFAULT_TOPIC_CARDS;
+
+  function loadTopicCards(pages) {
+    if (!Array.isArray(pages)) return DEFAULT_TOPIC_CARDS;
+
+    var cards = [];
+    var seen = new Set();
+    pages.forEach(function (p) {
+      if (!p || !p.id || !p.name || seen.has(p.id)) return;
+      seen.add(p.id);
+      var preset = DEFAULT_TOPIC_CARDS.find(function (item) { return item.id === p.id; });
+      var standalone = p.id === 'mengsea' || p.id === 'city';
+      if (!standalone) TOPIC_WORK[p.id] = topicToWork(p);
+
+      // 新建的专题直接使用后台的封面、作者和副标题，链接按标识生成。
+      var card = preset || {
+        id: p.id,
+        href: 'work-rich.html?id=' + encodeURIComponent(p.id),
+        img: 'assets/img/jog-hero-works.jpg',
+        en: (p.displayEn || '').replace(/\s*\|\s*/g, ' '),
+        meta: p.author || '',
+        typeLabel: (p.type || '').split(/[\/／]/)[0].trim(),
+        desc: markShortcut(p.tagline || '')
+      };
+      cards.push(Object.assign({}, card, {
+        title: p.name,
+        img: p.cover || card.img
+      }));
+    });
+    return cards;
+  }
 
   /* 尚未正式发布的测试组件 —— 单独一栏，字段与 SHOWCASE 相同。
      ★ 测试组件不放 SHOWCASE，否则会混进首页与作品页的代表作品里。
@@ -762,15 +794,11 @@
           return n;
         });
 
+      // 两份列表都按 Pages CMS 写入的数组顺序显示，首页在渲染前才截取前 N 项。
       SHOWCASE = (both[1] || []).filter(function (w) { return w && w.title; });
 
-      TOPIC_PAGES = {};
-      TOPIC_WORK = {};
-      (both[2] || []).forEach(function (p) {
-        if (!p || !p.id || !p.name) return;
-        TOPIC_PAGES[p.id] = p;
-        TOPIC_WORK[p.id] = topicToWork(p);
-      });
+      TOPIC_WORK = Object.create(null);
+      SHOWCASE_HOME = loadTopicCards(both[2]);
 
       // 有 type 或 body 的条目才算写了详情页
       WORK_DETAILS = {};
@@ -1465,7 +1493,7 @@
       var boxed = group.classList.contains('tabs--boxed');
       var ink = null;
 
-      if (boxed) {
+      if (boxed && document.body.dataset.page !== 'works') {
         ink = document.createElement('span');
         ink.className = 'tabs__ink';
         ink.setAttribute('aria-hidden', 'true');
@@ -1591,7 +1619,9 @@
 
       // 显示“将要切到的模式”，而不是当前模式
       var next = theme === 'dark' ? '浅色' : '深色';
-      if (icon) icon.textContent = theme === 'dark' ? '☀' : '☾';
+      if (icon) icon.innerHTML = theme === 'dark'
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M21 14.4A9.4 9.4 0 0 1 9.6 3 9.4 9.4 0 1 0 21 14.4Z"/></svg>';
       if (label) label.textContent = next;
       if (btn) btn.setAttribute('aria-label', '切换到' + next + '主题');
     }
@@ -1664,25 +1694,21 @@
     }
   }
 
-  /* ---------- 首页大图（作品封面轮换） ----------
-     背景层不是固定一张图，而是把各作品的封面排成一组轮播：
-       第一张用 SITE_CONFIG.heroImage 负责首屏，
-       后面接 SHOWCASE 里每件作品的封面（去重）。
-     后面的图懒加载，切换时用 CSS 交叉淡入，不做位移动画，免得糊。 */
+  /* ---------- 首页高清封面与轮播控制 ---------- */
   function initHeroImage() {
     var box = $('#hero-figure');
     if (!box) return;
 
     var list = [];
-    function push(src, alt) {
+    function push(src, alt, caption) {
       if (!src) return;
       for (var i = 0; i < list.length; i++) { if (list[i].src === src) return; }
-      list.push({ src: src, alt: alt || '' });
+      list.push({ src: src, alt: alt || '', caption: caption });
     }
 
     // 只用高清图轮播；HERO_SLIDES 空了才退回配置里那一张
     for (var k = 0; k < HERO_SLIDES.length; k++) {
-      push(HERO_SLIDES[k].img, HERO_SLIDES[k].alt);
+      push(HERO_SLIDES[k].img, HERO_SLIDES[k].alt, HERO_SLIDES[k].caption);
     }
     if (!list.length) push(SITE_CONFIG.heroImage, SITE_CONFIG.heroImageAlt);
 
@@ -1694,6 +1720,7 @@
       img.alt = item.alt;
       img.decoding = 'async';
       img.loading = i === 0 ? 'eager' : 'lazy';
+      if (i === 0) img.fetchPriority = 'high';
       img.src = item.src;
       if (i === 0) {
         // 首图挂了就整块收起来，别留一个破图标
@@ -1707,16 +1734,26 @@
 
     var cur = 0;
     var timer = null;
-    var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-    // 关了动效就不自动轮换，只留第一张
-    if (RM && RM.matches) return;
+    var picker = $('.scene-picker');
+    var play = picker && picker.querySelector('[data-scene="play"]');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    var paused = !!(reduce && reduce.matches);
+    var visible = true;
+
+    function updateCaption() {
+      if (!picker) return;
+      var current = list[cur];
+      picker.querySelector('.scene-caption').textContent = current.caption || current.alt;
+      picker.querySelector('.scene-count').textContent =
+        String(cur + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
+    }
 
     function show(n) {
       var next = (n + slides.length) % slides.length;
       if (next === cur) return;
       var leaving = slides[cur];
       var incoming = slides[next];
-      if (incoming._leaveTimer) { clearTimeout(incoming._leaveTimer); incoming._leaveTimer = 0; }
+      if (incoming._leaveTimer) clearTimeout(incoming._leaveTimer);
       incoming.classList.remove('is-leaving');
       leaving.classList.add('is-leaving');
       leaving.classList.remove('is-active');
@@ -1727,29 +1764,50 @@
         leaving._leaveTimer = 0;
       }, 1250);
       cur = next;
+      updateCaption();
     }
 
-    function tick() {
-      // 标签页在后台时不动，省电
-      if (document.visibilityState === 'hidden') return;
-      show(cur + 1);
+    function syncPlayback() {
+      clearInterval(timer);
+      timer = null;
+      box.classList.toggle('is-paused', paused);
+      if (play) {
+        play.classList.toggle('is-paused', paused);
+        play.setAttribute('aria-label', paused ? '播放轮播' : '暂停轮播');
+        play.title = play.getAttribute('aria-label');
+      }
+      if (!paused && visible && !document.hidden) {
+        timer = setInterval(function () { show(cur + 1); }, 8500);
+      }
     }
 
-    timer = setInterval(tick, 6000);
-
-    // 从往返缓存回来时重置，避免几张图同时是 active
-    window.addEventListener('pageshow', function () {
-      slides.forEach(function (s, i) {
-        if (s._leaveTimer) { clearTimeout(s._leaveTimer); s._leaveTimer = 0; }
-        s.classList.remove('is-leaving');
-        s.classList.toggle('is-active', i === cur);
+    if (picker) {
+      updateCaption();
+      picker.hidden = false;
+      picker.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-scene]');
+        if (!button) return;
+        var command = button.getAttribute('data-scene');
+        if (command === 'play') paused = !paused;
+        else show(cur + (command === 'next' ? 1 : -1));
+        syncPlayback();
       });
-    });
-
-    // 页面卸载前清掉计时器
-    window.addEventListener('pagehide', function () {
-      if (timer) { clearInterval(timer); timer = null; }
-    });
+    }
+    if (reduce && reduce.addEventListener) {
+      reduce.addEventListener('change', function (e) {
+        if (e.matches) { paused = true; syncPlayback(); }
+      });
+    }
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        syncPlayback();
+      }).observe(box);
+    }
+    document.addEventListener('visibilitychange', syncPlayback);
+    window.addEventListener('pageshow', syncPlayback);
+    window.addEventListener('pagehide', function () { clearInterval(timer); });
+    syncPlayback();
   }
 
   /* ---------- 首页底图视差 ----------
@@ -1827,6 +1885,7 @@
       return;
     }
 
+    var featured = host.id === 'showcase-grid' && document.body.dataset.page === 'home';
     host.innerHTML = list.map(function (it, i) {
       var cat = CATEGORIES[it.category] || '';
       // 有 href 的直接指向自己的页面（比如创想之都的子站），否则走通用详情页
@@ -1841,6 +1900,19 @@
       var hit = detailHref
         ? '<a class="work-hit" href="' + detailHref + '" aria-label="查看' + esc(it.title) + '"></a>'
         : '';
+      if (featured) {
+        return '<article class="work featured-work">' +
+          '<div class="work-media">' +
+            '<img src="' + esc(it.img) + '" alt="" loading="lazy" decoding="async">' +
+          '</div>' +
+          (cat ? '<span class="featured-type">' + esc(cat) + '</span>' : '') +
+          '<div class="featured-label">' +
+            '<h3>' + esc(it.title) + '</h3>' +
+            (it.meta ? '<p>' + esc(it.meta) + '</p>' : '') +
+          '</div>' +
+          (hit ? '<svg class="featured-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>' : '') +
+          hit + '</article>';
+      }
       return '' +
         '<article class="work" style="--band-accent:' + accent + '">' +
           '<div class="work-media">' +
@@ -1921,7 +1993,7 @@
     }
 
     host.innerHTML = list.map(function (it, i) {
-      var cat = CATEGORIES[it.category] || '';
+      var cat = it.typeLabel || CATEGORIES[it.category] || '';
       var href = it.href || (it.id ? 'work-rich.html?id=' + esc(it.id) : '');
       var kicker = [cat, it.meta].filter(Boolean).join(' · ');
       var no = String(i + 1).padStart(2, '0');
@@ -2771,6 +2843,8 @@
     if (!toggle) return;
     var btn = $('.mnav-btn');
     var firstLink = $('.mnav-links a');
+    var joinForm = $('.mnav-cta[href="join.html#panel-form"]');
+    if (joinForm) joinForm.textContent = '报名加入';
 
     function sync() {
       var open = !!toggle.checked;
@@ -3329,7 +3403,7 @@
     trigger.className = 'search-open';
     trigger.setAttribute('aria-label', '搜索站内内容');
     trigger.setAttribute('title', '搜索（快捷键 /）');
-    trigger.innerHTML = '<span class="search-open__ico" aria-hidden="true">⌕</span><span class="search-open__label">搜索</span>';
+    trigger.innerHTML = '<span class="search-open__ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M17.8 10.5a7.3 7.3 0 1 1-14.6 0 7.3 7.3 0 1 1 14.6 0Zm-2 5.3 5.2 5.2"/></svg></span><span class="search-open__label">搜索</span>';
     if (bar) {
       var anchor = bar.querySelector('.theme-toggle');
       bar.insertBefore(trigger, anchor || null);
@@ -3345,7 +3419,7 @@
       '<div class="search-modal__veil" data-search-close></div>' +
       '<div class="search-modal__panel" role="dialog" aria-modal="true" aria-label="站内搜索">' +
         '<div class="search-modal__bar">' +
-          '<span class="search-modal__ico" aria-hidden="true">⌕</span>' +
+          '<span class="search-modal__ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M17.8 10.5a7.3 7.3 0 1 1-14.6 0 7.3 7.3 0 1 1 14.6 0Zm-2 5.3 5.2 5.2"/></svg></span>' +
           '<input id="search-input" class="search-modal__input" type="search" ' +
             'placeholder="搜作品、公告、页面…" autocomplete="off" aria-label="搜索关键词">' +
           '<button type="button" class="search-modal__close" data-search-close aria-label="关闭搜索">×</button>' +
@@ -3725,7 +3799,7 @@
     var targets = $$('.section-head, .showcase > *, .work-band, .topic-band, .panel, .work-pager, .ms-shots, .officer');
 
     targets.forEach(function (el) {
-      if (el.closest('.hero')) return;
+      if (el.closest('.hero, #showcase-online') || el.classList.contains('featured-work')) return;
       el.setAttribute('data-reveal', '');
       var sibIndex = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
       el.style.setProperty('--reveal-delay', (Math.max(0, sibIndex) % 4) * 60 + 'ms');
@@ -3798,7 +3872,7 @@
         { t: '图片处理', h: 'tools-image.html' },
         { t: '视频处理', h: 'tools-video.html' },
         { t: '格式转换', h: 'tools-convert.html' },
-        { t: '打包合规性检测和转换工具', h: 'tools-pack.html' }
+        { t: '资源包检测与转换', h: 'tools-pack.html' }
       ] },
       { title: '组员作品', links: [
         { t: 'matoga 材质贴图对比', h: 'tools-matoga.html' },

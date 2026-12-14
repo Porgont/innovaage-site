@@ -1,6 +1,10 @@
 {
   "pages": [
     {
+      "id": "mengsea",
+      "name": "梦海旅者"
+    },
+    {
       "id": "uransch",
       "name": "无人区跑酷",
       "type": "地图 / Map",
@@ -25,6 +29,10 @@
       "factsText": "作品名 | 仿真工艺系列材质\n作者 | 茫帛\n类型 | 材质 / Texture\n平台 | Minecraft 基岩版（网易中国版）/ Java 版\n网易版规格 | 128x / 256x / 永久更新版 / 远古怀旧版\n方块贴图完成度 | 80%\nRVHD 网易版 | 已下架\n联系 QQ | 112522280",
       "body": "仿真工艺：一款<span class=\"mark\">风格化写实</span>、偏生存实用向的材质包，历时近四年的制作，不断的优化、改进，目前有多种版本可供选择。\n\n繁茂草地拓展包需要 1.21.11 以上版本才能生效；Java 版最佳游玩版本为 1.21.11。目前方块贴图完成度为 80%。\n\n## 基岩版（网易中国版）\n\n![基岩版效果图：浅色方块面板近景](assets/img/fangzhen-shot-4.jpg)\n![基岩版效果图：多种石材方块对照](assets/img/fangzhen-shot-5.jpg)\n![基岩版效果图：蓝色石材方块近景](assets/img/fangzhen-shot-6.jpg)\n![基岩版效果图：石材与矿石方块](assets/img/fangzhen-shot-7.jpg)\n\n## Java 版\n\n![Java 版效果图：室内场景，木地板与原木家具](assets/img/fangzhen-shot-1.jpg)\n![Java 版效果图：草方块与各类矿石块](assets/img/fangzhen-shot-2.jpg)\n![Java 版效果图：草方块地形的表面细节](assets/img/fangzhen-shot-3.jpg)\n\n## 仿真工艺衍生作品\n\n![RVHD 效果图：石材与发光方块的接缝细节](assets/img/fangzhen-rvhd-1.jpg)\n![RVHD 效果图：原木与树叶在日光下的表面质感](assets/img/fangzhen-rvhd-2.jpg)\n![RVHD 效果图：深色石材与木材的拼接纹理](assets/img/fangzhen-rvhd-3.jpg)\n\n仿真工艺衍生材质 RVHD —— 网易版已下架。",
       "linksText": "基岩版（网易中国版） |  | 四合一 | https://resource-minecraft.h5.163.com/#/detail?uid=3073187643&id=4689118647881567507&channel=netease\n基岩版（网易中国版） |  | 普通版 128x | https://resource-minecraft.h5.163.com/#/detail?uid=3073187643&id=4673766977794770501&channel=netease\n基岩版（网易中国版） |  | 普通版 256x | https://resource-minecraft.h5.163.com/#/detail?uid=3073187643&id=4673607031461400018&channel=netease\n基岩版（网易中国版） |  | 永久更新版 | https://resource-minecraft.h5.163.com/#/detail?uid=3073187643&id=4659344896070953195&channel=netease\n基岩版（网易中国版） | 网易远古怀旧版（已停止维护） | 补丁包 | https://resource-minecraft.h5.163.com/#/detail?uid=3073187643&id=4661394903323224801&channel=netease\n基岩版（网易中国版） | 网易远古怀旧版（已停止维护） | 256x 畅玩版 | https://resource-minecraft.h5.163.com/#/detail?uid=3073187643&id=4659341914317305302&channel=netease\n基岩版（网易中国版） | 网易远古怀旧版（已停止维护） | 512x 测试版 | https://resource-minecraft.h5.163.com/#/detail?uid=3073187643&id=4658767718024537686&channel=netease\nJava 版 |  | 仿真工艺 JAVA 版（爱发电） | https://afdian.com/a/Mang2022823\n仿真工艺衍生作品 |  | RVHD JAVA 版（MineGraph） | https://www.minegraph.cn/resourcepacks/47\n仿真工艺衍生作品 | 作者主页 | B 站空间 | https://b23.tv/Qedjm9p"
+    },
+    {
+      "id": "city",
+      "name": "创想之都"
     }
   ]
 }
