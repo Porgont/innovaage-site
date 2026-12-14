@@ -3308,6 +3308,7 @@
     { t: '打包合规性检测和转换工具', u: 'tools-pack.html', k: '工具 投稿 压缩包 zip 7z 规范 命名 检测 打包 合规 转换' },
     { t: 'MCBE 打包器', u: 'tools-mcbe.html', k: '工具 打包 apk 安卓 mcbe' },
     { t: '材质对比工具 matoga', u: 'tools-matoga.html', k: '工具 材质 对比 matoga 芝世' },
+    { t: 'LabPBR2VV 材质转换器', u: 'tools-labpbr2vv.html', k: '工具 芝世 材质包 资源包 转换 LabPBR PBR2VV 灵动视效 Java 基岩版 MCBE .mcpack zip' },
     { t: '加入我们', u: 'join.html', k: '加入 招募 审核 部门 报名 问卷 联系' },
     { t: '关于我们', u: 'about.html', k: '关于 团队 历史 成员 宗旨 部门' },
     { t: '赛博撸猫', u: 'cat.html', k: '撸猫 彩蛋 猫 威廉 喵喵喵' },
@@ -3876,6 +3877,7 @@
       ] },
       { title: '组员作品', links: [
         { t: 'matoga 材质贴图对比', h: 'tools-matoga.html' },
+        { t: 'LabPBR2VV 材质转换器', h: 'tools-labpbr2vv.html' },
         { t: 'MCBE 打包器', h: 'tools-mcbe.html' }
       ] },
       { title: '相关', links: [

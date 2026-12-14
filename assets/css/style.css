@@ -10531,6 +10531,12 @@ body:is([data-page="home"],[data-page="tools"]) .module-grid {
 }
 .module-grid:has(> :nth-child(7)):not(:has(> :nth-child(8))) a.module-card:nth-child(n+5) { grid-column: span 4; }
 .module-grid:has(> :nth-child(2):last-child) a.module-card { grid-column: span 6; }
+@media (min-width: 901px) {
+  .module-grid:has(> :nth-child(3):last-child) a.module-card { grid-column: span 4; }
+}
+@media (min-width: 621px) and (max-width: 900px) {
+  .module-grid a.module-card:nth-child(3):last-child { grid-column: 1/-1; }
+}
 .module-grid .module-card::after,.module-grid .module-card::before { content: none; }
 .module-card .module-symbol { display: flex; color: var(--gold-dk); }
 .module-symbol svg { stroke-width: 1.65; }
