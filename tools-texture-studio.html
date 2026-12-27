@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texture Studio 材质工作台 | 工具箱 | 创想时代开发组</title>
+<meta name="description" content="小白开发的 Minecraft 材质工作台，打开网页就能绘制贴图、生成 PBR 材质、预览 3D 方块、编辑节点，在 Java 版与基岩版之间转换材质包。支持本地离线使用。">
+<meta name="keywords" content="Texture Studio,小白,Minecraft,贴图绘制,材质包,LabPBR,节点编辑,材质转换">
+<link rel="canonical" href="https://innovaage.cn/tools-texture-studio.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="创想时代开发组">
+<meta property="og:title" content="Texture Studio 材质工作台 | 工具箱 | 创想时代开发组">
+<meta property="og:description" content="小白开发的 Minecraft 材质工作台，打开网页就能绘制贴图、生成 PBR 材质、预览 3D 方块、编辑节点，在 Java 版与基岩版之间转换材质包。支持本地离线使用。">
+<meta property="og:url" content="https://innovaage.cn/tools-texture-studio.html">
+<meta property="og:image" content="https://innovaage.cn/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://innovaage.cn/assets/img/og-image.jpg">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+<!-- 主题：在页面渲染前决定用哪套，避免刷新时闪一下 -->
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('ia-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<link rel="preload" href="assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261358">
+<link rel="stylesheet" href="assets/css/theme.css?v=20261358">
+<link rel="stylesheet" href="assets/css/style.css?v=20261358">
+  <link rel="alternate" type="application/rss+xml" title="创想时代开发组 · 公告" href="feed.xml">
+<meta name="author" content="小白">
+<link rel="stylesheet" href="assets/css/texture-studio.css?v=20261358">
+</head>
+
+<body data-page="tools">
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <img class="brand-mark" src="assets/img/logo-mark.png" alt="" width="112" height="128" aria-hidden="true">
+      <strong class="brand-name">创想时代开发组</strong>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-sub">官网</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html" data-nav="home"><span>首页</span><small>INDEX</small></a>
+      <a href="works.html" data-nav="works"><span>作品</span><small>WORKS</small></a>
+      <a href="news.html" data-nav="news"><span>公告</span><small>NEWS</small></a>
+      <a href="tools.html" data-nav="tools"><span>工具箱</span><small>TOOLS</small></a>
+      <a href="join.html" data-nav="join"><span>加入我们</span><small>JOIN</small></a>
+      <a href="about.html" data-nav="about"><span>关于我们</span><small>ABOUT</small></a>
+    </nav>
+
+    <button class="theme-toggle" id="theme-toggle" type="button"
+            aria-label="切换深浅主题" title="切换深浅主题">
+      <span class="ico" data-theme-icon aria-hidden="true">◐</span>
+      <span data-theme-label>主题</span>
+    </button>
+
+    <a class="btn btn--sm header-cta" href="join.html#panel-form">加入我们</a>
+  </div>
+</header>
+
+<!-- mobile-drawer:start -->
+<!-- 手机端：汉堡按钮 + 可收起侧栏。纯 CSS（隐藏 checkbox + label），零 JS。
+     位置很关键：必须放在页眉元素之后。
+     页眉带 backdrop-filter，它会成为 position:fixed 子元素的包含块，
+     放进去抽屉就铺不满屏幕了。 -->
+<div class="mnav">
+  <input type="checkbox" id="mnav-toggle" class="mnav-toggle" aria-label="展开或收起导航菜单">
+
+  <label class="mnav-btn" for="mnav-toggle" aria-label="打开导航菜单">
+    <span class="mnav-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="mnav-label">菜单</span>
+  </label>
+
+  <label class="mnav-overlay" for="mnav-toggle" aria-label="关闭导航菜单"></label>
+
+  <div class="mnav-drawer">
+    <div class="mnav-head">
+      <span class="mnav-title">站内导航</span>
+      <label class="mnav-close" for="mnav-toggle" aria-label="关闭导航菜单">×</label>
+    </div>
+    <nav class="mnav-links" aria-label="手机端导航">
+      <a href="index.html" data-nav="home">首页</a>
+      <a href="works.html" data-nav="works">作品</a>
+      <a href="news.html" data-nav="news">公告</a>
+      <a href="tools.html" data-nav="tools">工具箱</a>
+      <a href="join.html" data-nav="join">加入我们</a>
+      <a href="about.html" data-nav="about">关于我们</a>
+    </nav>
+    <a class="btn btn--sm mnav-cta" href="join.html#panel-form">加入我们</a>
+  </div>
+</div>
+<!-- mobile-drawer:end -->
+
+<main id="main" class="studio-intro">
+  <div class="wrap">
+    <p class="crumb"><a href="tools.html#sec-2">工具箱</a> / Texture Studio</p>
+    <section class="ts-hero" aria-labelledby="ts-name">
+      <div class="ts-intro">
+        <div class="ts-byline"><span>V7.6.0</span> 作者 <b>小白</b></div>
+        <h1 id="ts-name">Texture Studio</h1>
+        <p class="ts-tagline">让每一个像素，都拥有真实的质感。</p>
+        <p class="ts-summary">为《Minecraft》材质包创作者打造的工作台。画一张像素贴图，生成法线和 PBR 材质，转动方块看光影变化，再导出适合 Java 版或基岩版的材质包。</p>
+        <div class="ts-start">
+          <a class="btn" href="texture-studio.html">打开网页版 <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a class="ts-save" href="texture-studio.html" download="TextureStudio-7.6.0.html"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>保存离线网页版</a>
+        </div>
+        <p class="ts-footnote">本地处理 · 文件不上传 · 简体中文 / English</p>
+      </div>
+      <div class="ts-gallery" aria-label="工作台截图">
+        <div class="ts-shots">
+          <button type="button" aria-label="放大材质预览截图"><img data-zoom src="assets/img/texture-studio/desktop.png" alt="在 3D 方块上预览金属反射、粗糙度和自发光" width="1440" height="900" fetchpriority="high"></button>
+          <button type="button" aria-label="放大贴图绘画截图" hidden><img data-zoom src="assets/img/texture-studio/painter.png" alt="逐像素绘制贴图，右侧同步预览方块" width="1430" height="898" loading="lazy"></button>
+          <button type="button" aria-label="放大节点画布截图" hidden><img data-zoom src="assets/img/texture-studio/web-nodes.png" alt="用节点连接基础色、法线生成和 PBR 生成" width="1440" height="900" loading="lazy"></button>
+          <button type="button" aria-label="放大材质对比截图" hidden><img data-zoom src="assets/img/texture-studio/compare.png" alt="对比两个材质包的贴图差异和同步旋转的 3D 方块" width="1440" height="900" loading="lazy"></button>
+        </div>
+        <div class="ts-views" role="group" aria-label="切换截图">
+          <button type="button" aria-pressed="true">材质预览</button>
+          <button type="button" aria-pressed="false">贴图绘画</button>
+          <button type="button" aria-pressed="false">节点画布</button>
+          <button type="button" aria-pressed="false">材质对比</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ts-section" aria-labelledby="ts-features">
+      <h2 id="ts-features">核心功能</h2>
+      <p>经典的 Minecraft 像素界面，支持拖拽布局、多种配色主题和中英文切换。</p>
+      <div class="ts-features">
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
+          <h3>3D 实时材质预览</h3>
+          <p>用最近邻采样保留清晰的像素边缘。转动方块、切换天空盒、调整光照，查看法线凹凸、金属反射、粗糙度和自发光。立体视差能呈现表面起伏与侧壁阴影，也可打开 ModernPacker 资源库预览模型。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 15 16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM4 15l5 5"/></svg>
+          <h3>像素绘画与材质编辑</h3>
+          <p>在独立画布上用画笔、橡皮擦、填充、吸管和调色盘绘制贴图，随时撤销或重做。3D 方块会同步更新，还能从贴图生成法线、视差高度图和 PBR 材质。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h6v6H2zM16 3h6v6h-6zM16 15h6v6h-6zM8 12h4m4-6h-4v12h4"/></svg>
+          <h3>可视化节点画布</h3>
+          <p>搜索工程里的贴图或导入外部 PNG，连接节点来混合多张贴图、叠加法线或生成自定义材质。每个节点都会实时显示结果。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+          <h3>材质包批量处理</h3>
+          <p>自动遍历目录、归类贴图，拆解四合一贴图，或按自定义通道顺序批量合成。支持生成 <code>terrain_texture.json</code> 和 <code>manifest.json</code>，可将整包或单张贴图的宽高缩至原来的 1/2、1/4 或 1/8。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-5-5M21 17H3l5 5"/></svg>
+          <h3>Java 版与基岩版材质互转</h3>
+          <p>在 LabPBR 与 MER、MERS 之间转换，切换 DirectX 和 OpenGL 法线方向。支持视差烘焙、通道数值限制、高度处理，以及常见贴图名称、目录结构和部分动画元数据的转换。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v14l9 5M12 16l-9 5"/><circle cx="6" cy="11" r="2"/><circle cx="17" cy="8" r="2"/><circle cx="19" cy="14" r="1"/></svg>
+          <h3>PBR 三维坐标分析</h3>
+          <p>提取每张 PBR 贴图各颜色通道的像素中位数，映射到 RGB 三维坐标系中。整包材质的属性分布一目了然，分析不会改动原始贴图。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 5H3v14h5m8 0h5V5h-5M3 14l3-3 2 2m8 1 2-2 3 3"/></svg>
+          <h3>材质包对比</h3>
+          <p>比较两个材质包的覆盖率、一致率、缺失率和 PBR 增强情况。选中任意材质组，让两个 3D 方块同步旋转，从相同角度查看差异。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7l3 3h10v12H2zM2 11h20"/></svg>
+          <h3>工程管理</h3>
+          <p>自动读取材质包图标、名称、版本、贴图和材质组数量。可以在工程之间切换，重命名、备份或删除工程。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="ts-section ts-platform" aria-labelledby="ts-platforms">
+      <h2 id="ts-platforms">使用与下载</h2>
+      <p>直接<a href="texture-studio.html">打开网页版</a>就能开始。想离线使用，可以<a href="texture-studio.html" download="TextureStudio-7.6.0.html">保存单文件网页版</a>，再用 Edge 或 Chrome 打开。</p>
+      <p>工程保存在当前浏览器中。更换设备、移动离线文件或清理浏览器数据前，请在「导出」中备份 <code>.tstudio</code> 工程。</p>
+      <details>
+        <summary>Android 客户端与安装说明</summary>
+        <p>适用于 Android 8.0 及以上，当前提供 7.6.0 调试签名版。</p>
+        <p>此安装包与 MCBE 打包器的安卓包名相同，签名不同。已安装打包器的设备可能无法同时安装两款应用。更换应用前请先备份工程，卸载会清除应用内数据。</p>
+        <a href="assets/downloads/TextureStudio-7.6.0-debug.apk" download>下载 Android 安装包（APK，约 7 MB）</a>
+      </details>
+    </section>
+  </div>
+</main>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="截图放大查看">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭">×</button>
+  <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="上一张">‹</button>
+  <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="下一张">›</button>
+  <figure class="lightbox-inner">
+    <img id="lightbox-img" alt="">
+    <figcaption id="lightbox-caption"></figcaption>
+  </figure>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>创想时代开发组</h4>
+        <p style="margin:0">
+          Innova-Age Development Team<br>
+          专注 Minecraft 基岩版（MCBE）资源创作，<br>
+          成立于 2016 年 3 月 10 日
+        </p>
+      </div>
+
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="works.html">作品</a></li>
+          <li><a href="news.html">公告</a></li>
+          <li><a href="tools.html">工具箱</a></li>
+          <li><a href="join.html#panel-form">加入我们</a></li>
+          <li><a href="about.html">关于我们</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>联系方式</h4>
+        <ul>
+          <li>反馈交流群：<span data-fill="qqFeedback">1017068586</span></li>
+          <li>对外审核群：<span data-fill="qqAudit">1045216325</span></li>
+          <li>开发理事会：<span data-fill="qqCouncil">1018260006</span></li>
+          <li>对外交流群：<span data-fill="qqPublic">788233856</span></li>
+          <li>我的世界中国版资源中心搜索：<span data-fill="neteaseMc">创想时代开发组</span></li>
+          <li>网易大神：<span data-fill="neteaseHd">创想时代工作室</span></li>
+          <li>哔哩哔哩：<a href="https://space.bilibili.com/488348167" data-fill-href="bilibili" target="_blank" rel="noopener" data-fill="bilibiliName">创想时代开发组</a></li>
+          <li>抖音：<span data-fill="douyin">创想时代开发组</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 创想时代开发组 · Innova-Age Development Team</span>
+      <span><a href="https://innovaage.cn">innovaage.cn</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=20261358"></script>
+<script>
+(() => {
+  const shots = document.querySelectorAll(".ts-shots button");
+  const views = document.querySelectorAll(".ts-views button");
+  views.forEach((button, selected) => {
+    button.addEventListener("click", () => {
+      views.forEach((view, i) => {
+        view.setAttribute("aria-pressed", String(i === selected));
+        shots[i].hidden = i !== selected;
+      });
+    });
+  });
+  // 让键盘激活截图按钮时也能使用全站的图片查看器。
+  shots.forEach(button => button.addEventListener("click", event => {
+    if (event.target === button) button.querySelector("img").click();
+  }));
+})();
+</script>
+</body>
+</html>

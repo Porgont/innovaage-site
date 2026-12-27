@@ -3306,6 +3306,7 @@
     { t: '视频处理工具', u: 'tools-video.html', k: '工具 视频 转码 投稿 规格 录屏' },
     { t: '格式转换工具', u: 'tools-convert.html', k: '工具 转换 mp3 wav pdf word json csv base64' },
     { t: '打包合规性检测和转换工具', u: 'tools-pack.html', k: '工具 投稿 压缩包 zip 7z 规范 命名 检测 打包 合规 转换' },
+    { t: 'Texture Studio 材质工作台', u: 'tools-texture-studio.html', k: '工具 小白 TextureStudio Minecraft 材质包 编辑器 像素绘画 贴图 3D 预览 节点 PBR LabPBR MER MERS 材质转换 安卓 离线 网页版' },
     { t: 'MCBE 打包器', u: 'tools-mcbe.html', k: '工具 打包 apk 安卓 mcbe' },
     { t: '材质对比工具 matoga', u: 'tools-matoga.html', k: '工具 材质 对比 matoga 芝世' },
     { t: 'LabPBR2VV 材质转换器', u: 'tools-labpbr2vv.html', k: '工具 芝世 材质包 资源包 转换 LabPBR PBR2VV 灵动视效 Java 基岩版 MCBE .mcpack zip' },
@@ -3878,7 +3879,8 @@
       { title: '组员作品', links: [
         { t: 'matoga 材质贴图对比', h: 'tools-matoga.html' },
         { t: 'LabPBR2VV 材质转换器', h: 'tools-labpbr2vv.html' },
-        { t: 'MCBE 打包器', h: 'tools-mcbe.html' }
+        { t: 'MCBE 打包器', h: 'tools-mcbe.html' },
+        { t: 'Texture Studio', h: 'tools-texture-studio.html' }
       ] },
       { title: '相关', links: [
         { t: '作品主页', h: 'works.html' },
