@@ -111,21 +111,21 @@
     <p class="crumb"><a href="tools.html#sec-2">工具箱</a> / Texture Studio</p>
     <section class="ts-hero" aria-labelledby="ts-name">
       <div class="ts-intro">
-        <div class="ts-byline"><span>V7.6.0</span> 作者 <b>小白</b></div>
+        <div class="ts-byline"><span>V7.8.0</span> 作者 <b>小白</b></div>
         <h1 id="ts-name">Texture Studio</h1>
         <p class="ts-tagline">让每一个像素，都拥有真实的质感。</p>
         <p class="ts-summary">为《Minecraft》材质包创作者打造的工作台。画一张像素贴图，生成法线和 PBR 材质，转动方块看光影变化，再导出适合 Java 版或基岩版的材质包。</p>
         <div class="ts-start">
           <a class="btn" href="texture-studio.html">打开网页版 <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-          <a class="ts-save" href="texture-studio.html" download="TextureStudio-7.6.0.html"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>保存离线网页版</a>
+          <a class="ts-save" href="texture-studio.html" download="TextureStudio-7.8.0.html"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>保存离线网页版</a>
         </div>
         <p class="ts-footnote">本地处理 · 文件不上传 · 简体中文 / English</p>
       </div>
       <div class="ts-gallery" aria-label="工作台截图">
         <div class="ts-shots">
           <button type="button" aria-label="放大材质预览截图"><img data-zoom src="assets/img/texture-studio/desktop.png" alt="在 3D 方块上预览金属反射、粗糙度和自发光" width="1440" height="900" fetchpriority="high"></button>
-          <button type="button" aria-label="放大贴图绘画截图" hidden><img data-zoom src="assets/img/texture-studio/painter.png" alt="逐像素绘制贴图，右侧同步预览方块" width="1430" height="898" loading="lazy"></button>
-          <button type="button" aria-label="放大节点画布截图" hidden><img data-zoom src="assets/img/texture-studio/web-nodes.png" alt="用节点连接基础色、法线生成和 PBR 生成" width="1440" height="900" loading="lazy"></button>
+          <button type="button" aria-label="放大贴图绘画截图" hidden><img data-zoom src="assets/img/texture-studio/painter.png?v=780" alt="贴图画布右侧可以收藏颜色、选取明暗色阶并预览 3D 方块" width="1430" height="898" loading="lazy"></button>
+          <button type="button" aria-label="放大节点画布截图" hidden><img data-zoom src="assets/img/texture-studio/web-nodes.png?v=780" alt="高度图和法线合成为法线视差贴图，再平滑法线并输出" width="1440" height="900" loading="lazy"></button>
           <button type="button" aria-label="放大材质对比截图" hidden><img data-zoom src="assets/img/texture-studio/compare.png" alt="对比两个材质包的贴图差异和同步旋转的 3D 方块" width="1440" height="900" loading="lazy"></button>
         </div>
         <div class="ts-views" role="group" aria-label="切换截图">
@@ -149,17 +149,17 @@
         <article>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 15 16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM4 15l5 5"/></svg>
           <h3>像素绘画与材质编辑</h3>
-          <p>在独立画布上用画笔、橡皮擦、填充、吸管和调色盘绘制贴图，随时撤销或重做。3D 方块会同步更新，还能从贴图生成法线、视差高度图和 PBR 材质。</p>
+          <p>用像素笔、橡皮擦、填充和吸管逐像素绘制，随时撤销或重做。点色值旁的 ☆ 可收藏 48 种颜色，连同不透明度一起保存。用最近 6 色和明暗色阶补上阴影与高光，右侧的 3D 方块会同步更新。</p>
         </article>
         <article>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h6v6H2zM16 3h6v6h-6zM16 15h6v6h-6zM8 12h4m4-6h-4v12h4"/></svg>
           <h3>可视化节点画布</h3>
-          <p>搜索工程里的贴图或导入外部 PNG，连接节点来混合多张贴图、叠加法线或生成自定义材质。每个节点都会实时显示结果。</p>
+          <p>把高度图和法线接入「法线视差」，再接「平滑法线」即可柔化凹凸细节，保留原始高度。长按画布，把文件夹拖到预览区，对照 2D 贴图和 3D 方块。退出预览即可还原。</p>
         </article>
         <article>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
           <h3>材质包批量处理</h3>
-          <p>自动遍历目录、归类贴图，拆解四合一贴图，或按自定义通道顺序批量合成。支持生成 <code>terrain_texture.json</code> 和 <code>manifest.json</code>，可将整包或单张贴图的宽高缩至原来的 1/2、1/4 或 1/8。</p>
+          <p>在「全局设置」中选择「全局平滑法线」，调节强度后生成工程副本。也可以拆解四合一贴图，或按自定义通道顺序批量合成。支持生成 <code>terrain_texture.json</code> 和 <code>manifest.json</code>，可将整包或单张贴图的宽高缩至原来的 1/2、1/4 或 1/8。</p>
         </article>
         <article>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-5-5M21 17H3l5 5"/></svg>
@@ -169,7 +169,7 @@
         <article>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v14l9 5M12 16l-9 5"/><circle cx="6" cy="11" r="2"/><circle cx="17" cy="8" r="2"/><circle cx="19" cy="14" r="1"/></svg>
           <h3>PBR 三维坐标分析</h3>
-          <p>提取每张 PBR 贴图各颜色通道的像素中位数，映射到 RGB 三维坐标系中。整包材质的属性分布一目了然，分析不会改动原始贴图。</p>
+          <p>提取每张 PBR 贴图各颜色通道的像素中位数，映射到 RGB 三维坐标系中。选中材质后，沿彩色辅助线查看三项通道值。分析不会改动原始贴图。</p>
         </article>
         <article>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 5H3v14h5m8 0h5V5h-5M3 14l3-3 2 2m8 1 2-2 3 3"/></svg>
@@ -186,13 +186,14 @@
 
     <section class="ts-section ts-platform" aria-labelledby="ts-platforms">
       <h2 id="ts-platforms">使用与下载</h2>
-      <p>直接<a href="texture-studio.html">打开网页版</a>就能开始。想离线使用，可以<a href="texture-studio.html" download="TextureStudio-7.6.0.html">保存单文件网页版</a>，再用 Edge 或 Chrome 打开。</p>
+      <p>直接<a href="texture-studio.html">打开网页版</a>就能开始。想离线使用，可以<a href="texture-studio.html" download="TextureStudio-7.8.0.html">保存单文件网页版</a>，再用 Edge 或 Chrome 打开。</p>
       <p>工程保存在当前浏览器中。更换设备、移动离线文件或清理浏览器数据前，请在「导出」中备份 <code>.tstudio</code> 工程。</p>
+      <p>收藏色可跨工程使用。在线版、离线文件和安卓端各自保存色板，不随工程导出。清理浏览器数据或卸载应用会清除对应的色板。</p>
       <details>
         <summary>Android 客户端与安装说明</summary>
-        <p>适用于 Android 8.0 及以上，当前提供 7.6.0 调试签名版。</p>
+        <p>适用于 Android 8.0 及以上，当前提供 7.8.0 调试签名版。</p>
         <p>此安装包与 MCBE 打包器的安卓包名相同，签名不同。已安装打包器的设备可能无法同时安装两款应用。更换应用前请先备份工程，卸载会清除应用内数据。</p>
-        <a href="assets/downloads/TextureStudio-7.6.0-debug.apk" download>下载 Android 安装包（APK，约 7 MB）</a>
+        <a href="assets/downloads/TextureStudio-7.8.0-debug.apk" download>下载 Android 安装包（APK，约 7 MB）</a>
       </details>
     </section>
   </div>
