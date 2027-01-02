@@ -111,13 +111,13 @@
     <p class="crumb"><a href="tools.html#sec-2">工具箱</a> / Texture Studio</p>
     <section class="ts-hero" aria-labelledby="ts-name">
       <div class="ts-intro">
-        <div class="ts-byline"><span>V8.3.4</span> 作者 <b>小白</b></div>
+        <div class="ts-byline"><span>V8.6.0</span> 作者 <b>小白</b></div>
         <h1 id="ts-name">Texture Studio</h1>
         <p class="ts-tagline">让每一个像素，都拥有真实的质感。</p>
         <p class="ts-summary">为《Minecraft》材质包创作者打造的工作台。画一张像素贴图，生成法线和 PBR 材质，转动方块看光影变化，再导出适合 Java 版或基岩版的材质包。</p>
         <div class="ts-start">
-          <a class="btn" href="texture-studio.html?v=834">打开网页版 <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-          <a class="ts-save" href="texture-studio.html?v=834" download="TextureStudio-8.3.4.html"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>保存离线网页版</a>
+          <a class="btn" href="texture-studio.html?v=860">打开网页版 <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a class="ts-save" href="texture-studio.html?v=860" download="TextureStudio-8.6.0.html"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>保存离线网页版</a>
         </div>
         <p class="ts-footnote">本地处理 · 文件不上传 · 简体中文 / English</p>
       </div>
@@ -144,7 +144,7 @@
         <article>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
           <h3>3D 实时材质预览</h3>
-          <p>用最近邻采样保留清晰的像素边缘。转动方块、切换天空盒、调整光照，查看法线凹凸、金属反射、粗糙度和自发光。立体视差能呈现表面起伏与侧壁阴影，也可打开 ModernPacker 预览和移植模型。网易版移植使用 <code>custom:</code> 模型标识，确认后按短名匹配原版方块并写入 <code>blocks.json</code>。</p>
+          <p>转动方块、切换天空盒、调整光照，查看凹凸、反射和自发光。ModernPacker 的网易版模型移植提供三种测试方案，可覆盖原版方块模型、挂接独立实体，或生成自定义方块实体。默认方案 C 使用独立 ID，保留原版方块。模型为静态状态，建议在新测试世界中试用。</p>
         </article>
         <article>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 15 16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM4 15l5 5"/></svg>
@@ -154,12 +154,12 @@
         <article>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h6v6H2zM16 3h6v6h-6zM16 15h6v6h-6zM8 12h4m4-6h-4v12h4"/></svg>
           <h3>可视化节点画布</h3>
-          <p>把高度图和法线接入「法线视差」，再接「平滑法线」即可柔化凹凸细节，保留原始高度。节点按原图尺寸计算。打开「实时」，拖动节点内的滑条，同步查看 2D 贴图和 3D 方块。也可以长按画布，把文件夹拖到预览区查看一次结果。</p>
+          <p>把高度图和法线接入「法线视差」，再接「像素边缘柔和过渡」，贴图宽高会各放大 4 倍，在像素交界处生成斜面。打开「实时」后，拖动节点内的滑条即可同步查看 2D 贴图与 3D 方块。</p>
         </article>
         <article>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
           <h3>综合生成材质包</h3>
-          <p>打开「全局设置 → 综合生成」，从基础色批量生成法线视差和 MER 或 LabPBR 贴图。「材质分类方案」按音效分为 8 个主分类和 5 个额外分类，矿石可单独调节。生成 LabPBR 时可选择 Java 版目标版本。确认预计数量后，点「生成并导出」保存 ZIP。基岩版可选生成 <code>terrain_texture.json</code> 和 <code>manifest.json</code>。</p>
+          <p>打开「全局设置 → 综合生成」，默认生成 LabPBR，也可选择 MER。长按材质分类，在节点画布中调整整组贴图，切换方块预览效果。点「回导」可继续编辑生成的工程，点「生成并导出」可保存 ZIP。</p>
         </article>
         <article>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-5-5M21 17H3l5 5"/></svg>
@@ -186,14 +186,14 @@
 
     <section class="ts-section ts-platform" aria-labelledby="ts-platforms">
       <h2 id="ts-platforms">使用与下载</h2>
-      <p>直接<a href="texture-studio.html?v=834">打开网页版</a>就能开始。想离线使用，可以<a href="texture-studio.html?v=834" download="TextureStudio-8.3.4.html">保存单文件网页版</a>，再用 Edge 或 Chrome 打开。</p>
+      <p>直接<a href="texture-studio.html?v=860">打开网页版</a>就能开始。想离线使用，可以<a href="texture-studio.html?v=860" download="TextureStudio-8.6.0.html">保存单文件网页版</a>，再用 Edge 或 Chrome 打开。</p>
       <p>工程保存在当前浏览器中。更换设备、移动离线文件或清理浏览器数据前，请在「导出」中备份 <code>.tstudio</code> 工程。</p>
       <p>收藏色可跨工程使用。在线版、离线文件和安卓端各自保存色板，不随工程导出。清理浏览器数据或卸载应用会清除对应的色板。</p>
       <details>
         <summary>Android 客户端与安装说明</summary>
-        <p>适用于 Android 8.0 及以上，当前提供 8.3.4 调试签名版。导出文件保存在系统下载目录的 <code>tsms</code> 文件夹。综合生成使用系统 WebView，请保持更新。</p>
+        <p>适用于 Android 8.0 及以上，当前提供 8.6.0 调试签名版。导出文件保存在系统下载目录的 <code>tsms</code> 文件夹。综合生成使用系统 WebView，请保持更新。</p>
         <p>此安装包与 MCBE 打包器的安卓包名相同，签名不同。已安装打包器的设备可能无法同时安装两款应用。更换应用前请先备份工程，卸载会清除应用内数据。</p>
-        <a href="assets/downloads/TextureStudio-8.3.4-debug.apk" download>下载 Android 安装包（APK，约 8 MB）</a>
+        <a href="assets/downloads/TextureStudio-8.6.0-debug.apk" download>下载 Android 安装包（APK，约 8 MB）</a>
       </details>
     </section>
   </div>
